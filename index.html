@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="King Collectie">
+<title>📚 Stephen King Collectie</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0a0a;color:#fff;min-height:100vh}
+header{background:#111;position:sticky;top:0;z-index:100;border-bottom:2px solid #8b0000;box-shadow:0 4px 24px rgba(0,0,0,.7);padding:12px 14px 0}
+.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{font-size:28px;line-height:1}
+.logo-titel{font-size:17px;font-weight:700;letter-spacing:-.3px}
+.logo-titel span{color:#8b0000}
+.tellers{display:flex;gap:6px}
+.teller{font-size:11px;font-weight:700;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.teller-bezit{color:#27ae60;background:rgba(39,174,96,.12);border:1px solid rgba(39,174,96,.3)}
+.teller-totaal{color:#c9a84c;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3)}
+.zoek-wrap{position:relative;margin-bottom:8px}
+.zoek-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none}
+#zoekInput{width:100%;padding:10px 36px;background:#1e1e1e;border:1.5px solid #2a2a2a;border-radius:12px;color:#fff;font-size:16px;outline:none}
+#zoekInput:focus{border-color:#8b0000}
+.zoek-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:#555;font-size:17px;cursor:pointer;padding:4px;display:none}
+.tabs{display:flex;gap:2px}
+.tab{padding:8px 14px;border-radius:8px 8px 0 0;font-size:13px;font-weight:700;cursor:pointer;border:none;background:transparent;color:#555;border-bottom:2px solid transparent;transition:all .15s}
+.tab.actief{color:#fff;border-bottom-color:#8b0000;background:rgba(139,0,0,.15)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;border:1.5px solid #2a2a2a;background:transparent;color:#777;transition:all .15s}
+.chip.actief{background:#8b0000;border-color:#8b0000;color:#fff}
+main{padding:10px 12px 80px}
+.boek-kaart{background:#151515;border-radius:12px;margin-bottom:7px;border:1px solid #222;overflow:hidden;cursor:pointer;transition:border-color .2s}
+.boek-kaart.open{border-color:#8b0000}
+.boek-hoofd{display:flex;align-items:center;padding:12px 13px;gap:12px}
+.boek-status{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:all .2s}
+.status-ja{background:#0d2b1a;border:1.5px solid #27ae60}
+.status-nee{background:#1e1e1e;border:1.5px solid #333}
+.boek-info{flex:1;min-width:0}
+.boek-titel{font-size:14px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.boek-meta{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}
+.badge{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700}
+.badge-jaar{background:#1e1e1e;color:#888}
+.badge-soort{background:rgba(139,0,0,.2);color:#e74c3c}
+.badge-uitgever{background:#1e1e1e;color:#666}
+.toggle-btn{background:none;border:none;font-size:20px;cursor:pointer;padding:4px;flex-shrink:0}
+.detail{display:none;padding:0 13px 13px;border-top:1px solid #1e1e1e}
+.boek-kaart.open .detail{display:block}
+.detail-rij{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1a1a1a;font-size:13px}
+.detail-rij:last-of-type{border-bottom:none}
+.detail-label{color:#666}
+.detail-waarde{color:#ddd;font-weight:500;text-align:right;max-width:65%}
+.bezit-toggle{display:flex;gap:8px;margin-top:12px}
+.bezit-btn{flex:1;padding:10px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all .2s}
+.bezit-ja{background:#0d2b1a;color:#27ae60;border:1.5px solid #27ae60}
+.bezit-ja.actief{background:#27ae60;color:#fff}
+.bezit-nee{background:#1e0d0d;color:#e74c3c;border:1.5px solid #e74c3c}
+.bezit-nee.actief{background:#e74c3c;color:#fff}
+.leeg{text-align:center;padding:60px 20px;color:#555}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#222;color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:600;opacity:0;transition:all .3s;z-index:999;white-space:nowrap;pointer-events:none;border:1px solid #333}
+.toast.toon{opacity:1;transform:translateX(-50%) translateY(0)}
+.voortgang-wrap{background:#1a1a1a;border-radius:10px;padding:12px 14px;margin-bottom:10px;border:1px solid #222}
+.voortgang-label{font-size:11px;color:#888;margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.voortgang-balk{background:#222;border-radius:20px;height:8px;overflow:hidden}
+.voortgang-fill{background:linear-gradient(90deg,#8b0000,#e74c3c);height:100%;border-radius:20px;transition:width .5s ease}
+.voortgang-pct{font-size:12px;color:#c9a84c;font-weight:700;text-align:right;margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <div class="logo">
+      <span class="logo-icon">📚</span>
+      <span class="logo-titel">Stephen <span>King</span></span>
+    </div>
+    <div class="tellers">
+      <span class="teller teller-bezit" id="tellerBezit">0 in bezit</span>
+      <span class="teller teller-totaal" id="tellerTotaal">200 titels</span>
+    </div>
+  </div>
+  <div class="zoek-wrap">
+    <span class="zoek-icon">🔍</span>
+    <input type="text" id="zoekInput" placeholder="Zoek een titel…" autocomplete="off" autocorrect="off" spellcheck="false">
+    <button class="zoek-clear" id="zoekClear" onclick="zoekWissen()">✕</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="tabs">
+    <button class="tab actief" onclick="toonTab('collectie',this)">📚 Alle titels</button>
+    <button class="tab" onclick="toonTab('inbezit',this)">✅ In bezit</button>
+    <button class="tab" onclick="toonTab('ontbreekt',this)">❌ Ontbreekt</button>
+  </div>
+</header>
+
+<main>
+  <div id="collectie">
+    <div class="voortgang-wrap">
+      <div class="voortgang-label">Voortgang collectie</div>
+      <div class="voortgang-balk"><div class="voortgang-fill" id="voortgangFill" style="width:0%"></div></div>
+      <div class="voortgang-pct" id="voortgangPct">0%</div>
+    </div>
+    <div id="lijst"></div>
+  </div>
+  <div id="inbezit" style="display:none"><div id="lijstBezit"></div></div>
+  <div id="ontbreekt" style="display:none"><div id="lijstOntbreekt"></div></div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "sk_collectie_v1";
+const INIT = [{"titel": "1408", "in_bezit": false, "jaar": 2002, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": ""}, {"titel": "22-11-1963", "in_bezit": true, "jaar": null, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Fox editie 22-11-1963"}, {"titel": "4 seizoenen", "in_bezit": true, "jaar": 1989, "soort": "paperback", "uitgever": "Veen", "bijzonderheden": "Rode letters Stephen King"}, {"titel": "4x stephen king", "in_bezit": true, "jaar": 1986, "soort": "paperback", "uitgever": "Luitingh", "bijzonderheden": "Gele letters en L-logo op de rug."}, {"titel": "Aap, de", "in_bezit": false, "jaar": 1987, "soort": "zwarte pocket", "uitgever": "Luitingh op rug, Veen op titelpagina", "bijzonderheden": ""}, {"titel": "Aapje, het horrorverhalen", "in_bezit": false, "jaar": 1985, "soort": "hardcover", "uitgever": "HMP", "bijzonderheden": "Verhaal: het aapje"}, {"titel": "Aardedonker, zonder sterren", "in_bezit": true, "jaar": 2010, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": ""}, {"titel": "Achtbaan", "in_bezit": true, "jaar": 2000, "soort": "hardcover", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Ademhalingsmethode, de", "in_bezit": false, "jaar": 1985, "soort": "zwarte pocket", "uitgever": "Luitingh op rug, Veen op titelpagina", "bijzonderheden": ""}, {"titel": "Alles is eventueel", "in_bezit": true, "jaar": 2002, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Als het Bloedt", "in_bezit": true, "jaar": 2020, "soort": "paperback", "uitgever": "De Boekerij", "bijzonderheden": ""}, {"titel": "Amerikaanse nachtmerries Beproeving comic deel 2", "in_bezit": false, "jaar": 2010, "soort": "hardcover", "uitgever": "Uitgeverij L", "bijzonderheden": ""}, {"titel": "Andere werelden als deze", "in_bezit": false, "jaar": 2026, "soort": "paperback", "uitgever": "De Boekerij", "bijzonderheden": "Deel 3 Talisman trilogie, met 30 zwart wit illustraties - 6 oktober 2026"}, {"titel": "Ballade van de flexibele kogel, de", "in_bezit": false, "jaar": 2010, "soort": "zwarte pocket", "uitgever": "Luitingh op rug, Veen op titelpagina", "bijzonderheden": ""}, {"titel": "Bazaar van boze dromen, de", "in_bezit": true, "jaar": 1985, "soort": "midprice", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Beproeving, de", "in_bezit": true, "jaar": 1984, "soort": "paperback", "uitgever": "Veen", "bijzonderheden": "Ingekorte editie"}, {"titel": "Bezeten stad", "in_bezit": true, "jaar": 1978, "soort": "paperback", "uitgever": "Veen", "bijzonderheden": ""}, {"titel": "Bij het vallen van de nacht De Beproeving comic deel 6", "in_bezit": false, "jaar": 2013, "soort": "hardcover", "uitgever": "Uitgeverij L, Luitingh Fantasy, Luitingh", "bijzonderheden": "De Beproeving comic deel 6"}, {"titel": "Billy Summers", "in_bezit": true, "jaar": 2021, "soort": "paperback", "uitgever": "De Boekerij", "bijzonderheden": ""}, {"titel": "Biografie van Stephen King", "in_bezit": false, "jaar": 2018, "soort": "paperback", "uitgever": "Luitingh", "bijzonderheden": "Verschijnt juli 2018"}, {"titel": "Buitenstaander, de", "in_bezit": true, "jaar": 2018, "soort": "paperback", "uitgever": "The House of Books", "bijzonderheden": "verschijnt mei 2018"}, {"titel": "Carrie", "in_bezit": true, "jaar": 1975, "soort": "paperback", "uitgever": "Veen", "bijzonderheden": ""}, {"titel": "Chirurg, de", "in_bezit": false, "jaar": 1993, "soort": "pocket", "uitgever": "In Den Toren", "bijzonderheden": "Verhaal: Laat de kinderkens tot mij komen"}, {"titel": "Christine", "in_bezit": true, "jaar": 1983, "soort": "paperback", "uitgever": "Veen", "bijzonderheden": ""}, {"titel": "Colorado Kid, de", "in_bezit": true, "jaar": 2005, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": ""}, {"titel": "Concordantie, de", "in_bezit": true, "jaar": 2009, "soort": "hardcover", "uitgever": "Luitingh", "bijzonderheden": ""}, {"titel": "Creepshow", "in_bezit": false, "jaar": 1983, "soort": "hardcover", "uitgever": "W & L", "bijzonderheden": "Comic"}, {"titel": "Cujo", "in_bezit": false, "jaar": 1982, "soort": "paperback", "uitgever": "Veen", "bijzonderheden": ""}, {"titel": "Dagboek van Eleanor Druse", "in_bezit": false, "jaar": 2004, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Dit dagboek vormde de basis voor de televisieserie Stephen King’s Kingdom Hospital"}, {"titel": "Dagboek van Ellen Rimbauer - Mijn leven in Rose Red", "in_bezit": false, "jaar": 2002, "soort": "hardcover", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Schrijver Ridley Pearson, boek behorend bij de film Rose Red"}, {"titel": "Danse Macabre", "in_bezit": true, "jaar": 1986, "soort": "paperback", "uitgever": "Reprinter", "bijzonderheden": "Paarse cover met vrouw. Rode letters Danse macabre, witte letters SK"}, {"titel": "Desperation", "in_bezit": true, "jaar": 2011, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Dichte mist (the Mist)", "in_bezit": false, "jaar": null, "soort": "paperback", "uitgever": "Luitingh", "bijzonderheden": ""}, {"titel": "Dodelijk dilemma", "in_bezit": true, "jaar": null, "soort": "paperback", "uitgever": "Veen", "bijzonderheden": ""}, {"titel": "Dodenwake", "in_bezit": false, "jaar": 1985, "soort": "paperback", "uitgever": "Veen", "bijzonderheden": ""}, {"titel": "Dolan's cadillac", "in_bezit": false, "jaar": 1992, "soort": "pocket", "uitgever": "CPNB", "bijzonderheden": "Maand vh spannende boek 1992. Heb normale, ex bieb harde kaft en een die is gebruikt voor het maken van het luisterboek."}, {"titel": "Dolores Claiborne", "in_bezit": true, "jaar": 1993, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Donkere Toren, De (deel 7)", "in_bezit": true, "jaar": 2005, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Dr. Sleep", "in_bezit": true, "jaar": 2013, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Dromenvanger, de", "in_bezit": true, "jaar": null, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "POD 2023"}, {"titel": "Droomlandschappen", "in_bezit": true, "jaar": 1996, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": ""}, {"titel": "Duistere engel, de", "in_bezit": false, "jaar": null, "soort": "pocket", "uitgever": "Loeb/Udima", "bijzonderheden": "Verhaal: 'overlevingaantekeningen' Deel 6 in de Horror en Crime serie. Geen zichtbare ISBN, wel streepjescode: 8710425002788"}, {"titel": "Duistere kant, de", "in_bezit": false, "jaar": 1989, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Met 10 covers op achterzijde"}, {"titel": "Duistere krachten", "in_bezit": false, "jaar": 1986, "soort": "paperback", "uitgever": "Luitingh op rug, Veen op titelpagina", "bijzonderheden": "1e druk. Zonder verhaal Dichte Mist"}, {"titel": "Duistere machten", "in_bezit": false, "jaar": 1982, "soort": "hardcover", "uitgever": "HMP", "bijzonderheden": "Verhaal: laat de kinderkens tot mij komen"}, {"titel": "Duistere zaken", "in_bezit": false, "jaar": 2024, "soort": "paperback", "uitgever": "Boekerij", "bijzonderheden": ""}, {"titel": "Duma", "in_bezit": false, "jaar": 2008, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": ""}, {"titel": "Eenmalige zonde", "in_bezit": true, "jaar": 2011, "soort": "hardcover", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Eerlijke vinder, de", "in_bezit": true, "jaar": 2015, "soort": "premium pocket", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Explosieve verhalen (Hitchcock)", "in_bezit": false, "jaar": 1985, "soort": "pocket", "uitgever": "Loeb", "bijzonderheden": "Verhaal: Nona"}, {"titel": "Fairy Tale", "in_bezit": true, "jaar": 2022, "soort": "paperback", "uitgever": "De Boekerij", "bijzonderheden": "paperback met flappen juli 2022"}, {"titel": "Geheim van de buick, het", "in_bezit": false, "jaar": 2022, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Gestalten in de nacht", "in_bezit": false, "jaar": null, "soort": "pocket", "uitgever": "Loeb/Udima", "bijzonderheden": "Verhaal: 'het grijpt je aan' en 'het aapje'. Deel 9 in de Horror en Crime serie. Geen zichtbare ISBN, wel streepjescode 8710425002788"}, {"titel": "Gevangen", "in_bezit": false, "jaar": 1986, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": ""}, {"titel": "Gloed, de", "in_bezit": false, "jaar": 1988, "soort": "paperback", "uitgever": "Luitingh", "bijzonderheden": "Met L-logo op de rugzijde"}, {"titel": "Grafkelder, In de", "in_bezit": false, "jaar": 1985, "soort": "paperback", "uitgever": "Loeb", "bijzonderheden": "Verhaal: het aapje"}, {"titel": "Grafschenners, de", "in_bezit": false, "jaar": 1986, "soort": "pocket", "uitgever": "Loeb/Udima", "bijzonderheden": "Verhaal: 'laat de kindertjes tot mij komen...' Deel 12 in de Horror en Crime serie. Geen zichtbare ISBN wel streepjescode: 8710425002788"}, {"titel": "Green Mile, The", "in_bezit": false, "jaar": null, "soort": "paperback", "uitgever": "Luiting-Sijthoff", "bijzonderheden": "Filmeditie, subtitel: de groene mijl"}, {"titel": "Griezelomnibus", "in_bezit": false, "jaar": null, "soort": "hardcover", "uitgever": "Apollo'82", "bijzonderheden": "Hardcover met stofomslag. verhaal: De maïskinderen"}, {"titel": "Groene Mijl, De", "in_bezit": false, "jaar": 1996, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Gruwelijk en Grotesk (Hitchcock)", "in_bezit": false, "jaar": 1985, "soort": "pocket", "uitgever": "Loeb", "bijzonderheden": "Verhaal: overlevingsaantekeningen"}, {"titel": "Gruwelijk Gezelschap (Hitchcock)", "in_bezit": false, "jaar": 1985, "soort": "pocket", "uitgever": "Loeb", "bijzonderheden": "Verhaal: overlevingsaantekeningen"}, {"titel": "Gwendy's Knoppenkist", "in_bezit": false, "jaar": 2018, "soort": "hardcover", "uitgever": "House of Books", "bijzonderheden": "samen met Chizmar"}, {"titel": "Gwendy's Trilogie", "in_bezit": false, "jaar": 2024, "soort": "paperback", "uitgever": "Boekerij", "bijzonderheden": "sept-2024 - fanclubactie met gesigneerde inlay"}, {"titel": "Harten in Atlantis", "in_bezit": false, "jaar": 1999, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Hearts in Atlantis", "in_bezit": false, "jaar": null, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Filmeditie"}, {"titel": "Hans en Grietje (hervertelling)", "in_bezit": false, "jaar": 2025, "soort": "gebonden", "uitgever": "Van Holkema & Warendorf", "bijzonderheden": "2025-09-01 00:00:00"}, {"titel": "Het", "in_bezit": false, "jaar": 1986, "soort": "paperback", "uitgever": "Luitingh", "bijzonderheden": "Jongetje met ballon"}, {"titel": "Het (Volledige onverkorte editie)", "in_bezit": false, "jaar": 1993, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "ook als Ebook met deze cover"}, {"titel": "Het / IT (Volledige onverkorte editie)", "in_bezit": false, "jaar": null, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "filmeditie zwart met aangepaste flaptekst"}, {"titel": "Hoge gras, het", "in_bezit": false, "jaar": 2013, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Holly", "in_bezit": false, "jaar": 2023, "soort": "paperback", "uitgever": "Boekerij", "bijzonderheden": ""}, {"titel": "Hoogste versnelling, de", "in_bezit": false, "jaar": 2013, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Horror verhalen van het jaar, De beste", "in_bezit": false, "jaar": 1988, "soort": "paperback", "uitgever": "Loeb", "bijzonderheden": "Verhaal: de Kindervanger"}, {"titel": "Horrorfactor 7", "in_bezit": false, "jaar": 1988, "soort": "paperback", "uitgever": "Luitingh", "bijzonderheden": "Verhaal: Stop Ermee BV"}, {"titel": "Ik griezel van genot", "in_bezit": false, "jaar": 1983, "soort": "pocket", "uitgever": "Unieboek BV", "bijzonderheden": "Verhaal: de openbaringen van Paula Beckson"}, {"titel": "Ik weet wat je wilt", "in_bezit": false, "jaar": 1985, "soort": "paperback", "uitgever": "Veen", "bijzonderheden": ""}, {"titel": "Insomnia", "in_bezit": false, "jaar": 1995, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Instituut, het", "in_bezit": false, "jaar": 2019, "soort": "paperback", "uitgever": "De Boekerij", "bijzonderheden": ""}, {"titel": "IT", "in_bezit": false, "jaar": null, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "IT filmeditie Alleen via Postcodeloterij als gratis prijs", "in_bezit": false, "jaar": null, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "filmeditie"}, {"titel": "Jonge jaren van de scherpschutter, de", "in_bezit": false, "jaar": 2008, "soort": "hardcover", "uitgever": "Uitgeverij L, Luitingh Fantasy, Luitingh", "bijzonderheden": "DT comic deel 1"}, {"titel": "Joyland", "in_bezit": false, "jaar": 2013, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Midprice paperback"}, {"titel": "Kapitein Trips Beproeving comic deel 1", "in_bezit": false, "jaar": 2010, "soort": "hardcover", "uitgever": "Uitgeverij L", "bijzonderheden": ""}, {"titel": "Kat SF", "in_bezit": false, "jaar": 1987, "soort": "pocket", "uitgever": "Meulenhoff", "bijzonderheden": "Verhaal: de duivelskat"}, {"titel": "Kat uit de hel horrorverhalen", "in_bezit": false, "jaar": 1994, "soort": "hardcover", "uitgever": "HMP", "bijzonderheden": "Verhaal: kat uit de hel"}, {"titel": "Katmagie", "in_bezit": false, "jaar": 1987, "soort": "pocket", "uitgever": "eXperience Meulenhoff-M", "bijzonderheden": "Verhaal: kat uit de hel"}, {"titel": "King goes to the movies", "in_bezit": false, "jaar": 2009, "soort": "paperback", "uitgever": "Luitingh", "bijzonderheden": "Toelichtingen van Stephen King zelf op vijf verfilmingen: The Shawshank Redemption, 1408, Children of the Corn, Low Men in Yellow Coats en The Mangler"}, {"titel": "King over King", "in_bezit": false, "jaar": 1990, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Samengesteld boek uit interviews van King door Tim Underwood & Chuck Miller"}, {"titel": "Laatste laddersport, de", "in_bezit": false, "jaar": 1987, "soort": "zwarte pocket", "uitgever": "Luitingh", "bijzonderheden": ""}, {"titel": "Lange weg naar huis, de", "in_bezit": false, "jaar": 2009, "soort": "hardcover", "uitgever": "Uitgeverij L, Luitingh Fantasy, Luitingh", "bijzonderheden": "DT comic deel 2"}, {"titel": "Later", "in_bezit": false, "jaar": 2021, "soort": "paperback", "uitgever": "De Boekerij", "bijzonderheden": "2021-03-01 00:00:00"}, {"titel": "Laurie / De Muziekkamer", "in_bezit": false, "jaar": 2021, "soort": "hardcover", "uitgever": "Stephen King Fanclub", "bijzonderheden": "19 september 2021 oplage van 200."}, {"titel": "Leerling, de", "in_bezit": false, "jaar": 1984, "soort": "paperback", "uitgever": "Veen", "bijzonderheden": ""}, {"titel": "Legenden", "in_bezit": false, "jaar": 1999, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Verhaal:De kleine zusters van Eluria"}, {"titel": "Legenden (I)", "in_bezit": false, "jaar": null, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Verhaal: De kleine zusters van Eluria"}, {"titel": "Leven van Chuck, het", "in_bezit": false, "jaar": 2025, "soort": "paperback", "uitgever": "De Boekerij", "bijzonderheden": "verhaal eerder uit Als het Bloedt"}, {"titel": "Lied van Susannah, een", "in_bezit": false, "jaar": 2004, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "DT deel 6"}, {"titel": "Lijk het / De ademhalingsmethode", "in_bezit": false, "jaar": 1991, "soort": "paperback", "uitgever": "Veen", "bijzonderheden": "1e druk"}, {"titel": "Lisey's Verhaal", "in_bezit": false, "jaar": 2006, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Long walk, the", "in_bezit": false, "jaar": 2025, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "filmeditie van de Marathon november 2025"}, {"titel": "Macaber Carnaval", "in_bezit": false, "jaar": 1983, "soort": "paperback", "uitgever": "In den Toren", "bijzonderheden": "Verhaal: de Mist met jongenskop erop"}, {"titel": "Macabere Liefde", "in_bezit": false, "jaar": 1997, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Verhaal: Lunch in het Gotham Cafe; Vermeld: div. Schrijversnamen"}, {"titel": "Macabere mededelingen (Hitchcock)", "in_bezit": false, "jaar": null, "soort": "pocket", "uitgever": "Loeb", "bijzonderheden": "Verhaal: De aap"}, {"titel": "Marathon, de", "in_bezit": false, "jaar": 1988, "soort": "zwarte pocket", "uitgever": "Luitingh", "bijzonderheden": ""}, {"titel": "Meesters van het kwaad", "in_bezit": false, "jaar": 1988, "soort": "paperback", "uitgever": "Luitingh", "bijzonderheden": "Verhaal: De spookvlieger"}, {"titel": "Meisje dat hield van Tom Gordon, het", "in_bezit": false, "jaar": 1999, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Zwarte omslag"}, {"titel": "Mevrouw Todd gaat binnendoor", "in_bezit": false, "jaar": 2007, "soort": "luister CD", "uitgever": "Luitingh", "bijzonderheden": "Uit serie King of the Road"}, {"titel": "Midlife Confidential", "in_bezit": false, "jaar": 1985, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Misdadige manschappen (Hitchcock)", "in_bezit": false, "jaar": 1985, "soort": "pocket", "uitgever": "Loeb", "bijzonderheden": "Verhaal: het grijpt je aan"}, {"titel": "Misery", "in_bezit": false, "jaar": 1987, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": ""}, {"titel": "Mist, the (dichte mist)", "in_bezit": false, "jaar": 1985, "soort": "midprice", "uitgever": "Luitingh", "bijzonderheden": ""}, {"titel": "Mist, the (Duistere krachten)", "in_bezit": false, "jaar": 2008, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": "Filmeditiepocket van Poema"}, {"titel": "Mobiel", "in_bezit": false, "jaar": 2006, "soort": "paperback", "uitgever": "Luitingh", "bijzonderheden": ""}, {"titel": "Monsters in het archief", "in_bezit": false, "jaar": null, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "OVER Stephen King non-fictie boek april 2026"}, {"titel": "Moordadige mankracht (Hitchcock)", "in_bezit": false, "jaar": 1985, "soort": "paperback", "uitgever": "Loeb", "bijzonderheden": "Verhaal: het grijpt je aan"}, {"titel": "Mr. Mercedes", "in_bezit": false, "jaar": 2014, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Meesters van de misdaad boek 2"}, {"titel": "Mr. Mercedes Trilogie", "in_bezit": false, "jaar": 2018, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Muziekkamer, de / Laurie", "in_bezit": false, "jaar": 2021, "soort": "hardcover", "uitgever": "Stephen King Fanclub", "bijzonderheden": "19 september 2021 oplage van 200.  nr 1"}, {"titel": "Na zonsondergang", "in_bezit": false, "jaar": 2008, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": ""}, {"titel": "Nachtmerries", "in_bezit": false, "jaar": 1998, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": ""}, {"titel": "Nachtmerries en Droomlandschapen", "in_bezit": false, "jaar": 1993, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Niemandsland Beproeving comic deel 5", "in_bezit": false, "jaar": 2013, "soort": "hardcover", "uitgever": "Uitgeverij L", "bijzonderheden": ""}, {"titel": "Nieuwe avonturen Sherlock Holmes", "in_bezit": false, "jaar": 1988, "soort": "pocket", "uitgever": "Toren Pockets", "bijzonderheden": "Verhaal: De zaak van de dokter"}, {"titel": "Nona", "in_bezit": false, "jaar": 2007, "soort": "luister CD", "uitgever": "Luitingh", "bijzonderheden": "Uit serie King of the Road"}, {"titel": "Noodzaak, de", "in_bezit": false, "jaar": 1992, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": ""}, {"titel": "Ogen van de draak", "in_bezit": false, "jaar": 1987, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Ogen van vuur", "in_bezit": false, "jaar": 1983, "soort": "paperback", "uitgever": "Veen", "bijzonderheden": ""}, {"titel": "Ogen van vuur / Firestarter", "in_bezit": false, "jaar": null, "soort": "pocket", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Filmeditie premiumpocket met Firestarter als titel."}, {"titel": "Omi", "in_bezit": false, "jaar": 2022, "soort": "luister CD", "uitgever": "Luitingh", "bijzonderheden": "Uit serie King of The Road"}, {"titel": "Ontsnapping, de/Leerling, de", "in_bezit": false, "jaar": 2007, "soort": "paperback", "uitgever": "Veen", "bijzonderheden": ""}, {"titel": "Ontspannen Ontzetting (Hitchcock)", "in_bezit": false, "jaar": 1982, "soort": "paperback", "uitgever": "Loeb", "bijzonderheden": "Verhaal: het aapje"}, {"titel": "Ontvoering, de", "in_bezit": false, "jaar": 2007, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Via Lidl"}, {"titel": "Oom Otto's Truck", "in_bezit": false, "jaar": 2007, "soort": "luister CD", "uitgever": "Luitingh", "bijzonderheden": "Uit serie King of the Road"}, {"titel": "Over leven en schrijven", "in_bezit": false, "jaar": 2000, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Overlevenden, de Beproeving comic deel 3", "in_bezit": false, "jaar": 2011, "soort": "hardcover", "uitgever": "Uitgeverij L", "bijzonderheden": "de titel staat fout gespeld op de rug (ovevlevenden)"}, {"titel": "Pad naar de Donkere Toren, het", "in_bezit": false, "jaar": 2005, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Auteur Bev Vincent"}, {"titel": "Pet Sematary (dodenwake)", "in_bezit": false, "jaar": 2008, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": "Filmeditie september 2008"}, {"titel": "Rak en andere verhalen, het", "in_bezit": false, "jaar": 1985, "soort": "paperback", "uitgever": "Veen", "bijzonderheden": ""}, {"titel": "Razernij", "in_bezit": false, "jaar": 1988, "soort": "zwarte pocket", "uitgever": "Luitingh", "bijzonderheden": ""}, {"titel": "Razernij/Marathon", "in_bezit": false, "jaar": 1991, "soort": "paperback", "uitgever": "Luitingh", "bijzonderheden": ""}, {"titel": "Regelaars, de", "in_bezit": false, "jaar": 1996, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": ""}, {"titel": "Revival", "in_bezit": false, "jaar": 2014, "soort": "hardcover", "uitgever": "Uitgeverij XL", "bijzonderheden": "Grootletter boek, bestaat uit 2 delen"}, {"titel": "Revival bestaat ws niet", "in_bezit": false, "jaar": null, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "ALDI-special naar verwachting begin 2021"}, {"titel": "Rijk der doden, het", "in_bezit": false, "jaar": 1986, "soort": "pocket", "uitgever": "Loeb", "bijzonderheden": "Verhaal: Nona. Geen ISBN zichtbaar, wel streepjescode 8710425002788"}, {"titel": "Rosie", "in_bezit": false, "jaar": 1996, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": ""}, {"titel": "Runningman, the", "in_bezit": false, "jaar": null, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "filmversie van Vlucht naar de Top (sept 2025)"}, {"titel": "Satanskinderen", "in_bezit": false, "jaar": null, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "POD"}, {"titel": "Satanskinderen, de", "in_bezit": false, "jaar": null, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": ""}, {"titel": "Satanskinderen, de - en andere verhalen", "in_bezit": false, "jaar": 1985, "soort": "paperback", "uitgever": "Veen", "bijzonderheden": ""}, {"titel": "Satanskinderen, de - en andere verhalen (herziene 5e druk)", "in_bezit": false, "jaar": null, "soort": "paperback", "uitgever": "Luitingh", "bijzonderheden": "Dichte L in vakje op de rug"}, {"titel": "Schemerwereld", "in_bezit": false, "jaar": 1991, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": ""}, {"titel": "Scherpschutter, de", "in_bezit": false, "jaar": 1982, "soort": "paperback", "uitgever": "Luithing-Sijthoff", "bijzonderheden": ""}, {"titel": "Scherpschutter, de jonge jaren van", "in_bezit": false, "jaar": 2008, "soort": "hardcover", "uitgever": "Uitgeverij L, Luitingh, Luitingh Fantasy", "bijzonderheden": "DT comic deel 1"}, {"titel": "Schnabbel en andere verhalen, de", "in_bezit": false, "jaar": 1985, "soort": "paperback", "uitgever": "Veen", "bijzonderheden": ""}, {"titel": "Schone Slaapsters", "in_bezit": false, "jaar": 2017, "soort": "paperback", "uitgever": "The House of Books", "bijzonderheden": "Owen King en Stephen King. Paperback met flappen"}, {"titel": "Secret Window (Tweeduister)", "in_bezit": false, "jaar": 2004, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Filmeditie met artwork van de film SECRET WINDOW"}, {"titel": "Shawshank Redemption, The", "in_bezit": false, "jaar": 2007, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": "Shawshank Redemption met 4 seizoenen als subtitel"}, {"titel": "Shining, de", "in_bezit": false, "jaar": 1978, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": ""}, {"titel": "Shining, de / Tweede gezicht, het", "in_bezit": false, "jaar": null, "soort": "paperback", "uitgever": "Skarabee", "bijzonderheden": ""}, {"titel": "Silver Bullet", "in_bezit": false, "jaar": 1986, "soort": "paperback", "uitgever": "Luitingh", "bijzonderheden": ""}, {"titel": "Slag bij Jericho Hill, de", "in_bezit": false, "jaar": 2011, "soort": "hardcover", "uitgever": "Uitgeverij L, Luitingh Fantasy, Luitingh", "bijzonderheden": "DT comic deel 5"}, {"titel": "Snoecks 2003", "in_bezit": false, "jaar": 2003, "soort": "paperback", "uitgever": "Snoecks", "bijzonderheden": "Verhaal: autopsyroom 4"}, {"titel": "Spannende misdaadverhalen", "in_bezit": false, "jaar": 1994, "soort": "pocket", "uitgever": "Bruna", "bijzonderheden": "Verhaal: regentijd. Werd uitgegeven bij een Elegance zomernummer van 1994"}, {"titel": "Spannendste verhalen van de playboy, de", "in_bezit": false, "jaar": 1990, "soort": "magazine", "uitgever": "Loeb", "bijzonderheden": "Verhaal: de tekstverwerker"}, {"titel": "Spelbreker, de", "in_bezit": false, "jaar": 1993, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Spiegelbeeld van de maaier, het", "in_bezit": false, "jaar": 1986, "soort": "pocket", "uitgever": "Veen", "bijzonderheden": "Rode achtergrond"}, {"titel": "Stephen King Omnibus", "in_bezit": false, "jaar": 2006, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": "Met de marathon, werk in uitvoering, vlucht naar de top"}, {"titel": "Stephen King Universum, het", "in_bezit": false, "jaar": 2003, "soort": "hardcover", "uitgever": "Luitingh Sijthoff", "bijzonderheden": ""}, {"titel": "Storm of the Century", "in_bezit": false, "jaar": 2009, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": "Filmeditiepocket van Poema"}, {"titel": "Storm van de eeuw, de", "in_bezit": false, "jaar": 1999, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Talisman, de", "in_bezit": false, "jaar": 1985, "soort": "paperback", "uitgever": "Veen", "bijzonderheden": ""}, {"titel": "Teken van drie, het", "in_bezit": false, "jaar": 1989, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Tommyknockers, the (de Gloed)", "in_bezit": false, "jaar": 2009, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": "Filmeditiepocket"}, {"titel": "TopHorror", "in_bezit": false, "jaar": 1985, "soort": "paperback", "uitgever": "Loeb", "bijzonderheden": "Verhaal: kat uit de hel"}, {"titel": "Tovenaarsglas", "in_bezit": false, "jaar": 1997, "soort": "pocket", "uitgever": "Poema (L-S)", "bijzonderheden": ""}, {"titel": "Trucks", "in_bezit": false, "jaar": 1987, "soort": "zwarte pocket", "uitgever": "Luitingh op rug, Veen op titelpagina", "bijzonderheden": ""}, {"titel": "Tweede gezicht, het", "in_bezit": false, "jaar": 1978, "soort": "paperback", "uitgever": "Fontein", "bijzonderheden": "Is het verhaal van de Shining"}, {"titel": "Tweeduister", "in_bezit": false, "jaar": 1990, "soort": "paperback", "uitgever": "Via gazet van Antwerpen/belang van limburg", "bijzonderheden": "Bij Belgische krant"}, {"titel": "Under the dome", "in_bezit": false, "jaar": 2013, "soort": "Paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Filmeditie van Gevangen"}, {"titel": "Under the dome / Gevangen", "in_bezit": false, "jaar": null, "soort": "Paperback", "uitgever": "Veldboeket Lektuur", "bijzonderheden": "Deel 1 van 2"}, {"titel": "Val van Gilead, de", "in_bezit": false, "jaar": 2010, "soort": "hardcover", "uitgever": "Uitgeverij L, Luitingh Fantasy, Luitingh", "bijzonderheden": "DT comic deel 4"}, {"titel": "Vel over been", "in_bezit": false, "jaar": 1998, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Verlichting", "in_bezit": false, "jaar": 2019, "soort": "hardcover", "uitgever": "The House of Books", "bijzonderheden": "met creme hardcover in omslag"}, {"titel": "Verloren rijk, het", "in_bezit": false, "jaar": 1992, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}, {"titel": "Verraad", "in_bezit": false, "jaar": 2009, "soort": "hardcover", "uitgever": "Uitgeverij L, Luitingh Fantasy, Luitingh", "bijzonderheden": "DT comic deel 3"}, {"titel": "Verschrikkelijke Vertellingen (Hitchcock)", "in_bezit": false, "jaar": 1985, "soort": "paperback", "uitgever": "Loeb", "bijzonderheden": "Verhaal: crouch end"}, {"titel": "Vervloeking, de", "in_bezit": false, "jaar": 1985, "soort": "paperback", "uitgever": "Bruna", "bijzonderheden": "Bruna special books met het woord Thriller op de cover"}, {"titel": "Vervloeking, de Filmeditie", "in_bezit": false, "jaar": null, "soort": "paperback", "uitgever": "Bruna", "bijzonderheden": "Bruna"}, {"titel": "Vet Goed", "in_bezit": false, "jaar": 2007, "soort": "", "uitgever": "Luitingh", "bijzonderheden": ""}, {"titel": "Vrees niet", "in_bezit": false, "jaar": 2025, "soort": "paperback", "uitgever": "Boekerij", "bijzonderheden": "2025-05-01 00:00:00"}, {"titel": "Vlucht naar de Top", "in_bezit": false, "jaar": 1988, "soort": "zwarte pocket", "uitgever": "Luitingh", "bijzonderheden": ""}, {"titel": "Vlucht naar de Top/Marathon, de", "in_bezit": false, "jaar": 2011, "soort": "pocket", "uitgever": "dwarsligger", "bijzonderheden": ""}, {"titel": "Werk in uitvoering", "in_bezit": false, "jaar": 1988, "soort": "zwarte pocket", "uitgever": "Luitingh", "bijzonderheden": ""}, {"titel": "Werk in uitvoering & Vlucht naar de Top", "in_bezit": false, "jaar": 1991, "soort": "paperback", "uitgever": "Luitingh", "bijzonderheden": ""}, {"titel": "Wind door het sleutelgat, de", "in_bezit": false, "jaar": 2012, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "POD 2023"}, {"titel": "Wisseling van de wacht", "in_bezit": false, "jaar": 2016, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Gelimiteerde uitgave van Libris & Blz."}, {"titel": "Wolven van de Calla", "in_bezit": false, "jaar": null, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": "Is er ook als ECI-licensie uitgave"}, {"titel": "Zware gevallen Beproeving comic deel 4", "in_bezit": false, "jaar": 2012, "soort": "hardcover", "uitgever": "Uitgeverij L", "bijzonderheden": ""}, {"titel": "Zwart huis", "in_bezit": false, "jaar": 2001, "soort": "paperback", "uitgever": "Luitingh-Sijthoff", "bijzonderheden": ""}];
+
+let collectie = [];
+let zoek = "";
+let filterSoort = "";
+let openId = null;
+let huidigTab = "collectie";
+
+function laad() {
+  try {
+    const opgeslagen = localStorage.getItem(STORAGE_KEY);
+    if (opgeslagen) {
+      const saved = JSON.parse(opgeslagen);
+      // Merge: bewaar in_bezit status van opgeslagen, rest van INIT
+      collectie = INIT.map(item => {
+        const match = saved.find(s => s.titel.toLowerCase() === item.titel.toLowerCase());
+        return match ? {...item, in_bezit: match.in_bezit} : item;
+      });
+    } else {
+      collectie = INIT.map(i => ({...i}));
+    }
+  } catch(e) { collectie = INIT.map(i => ({...i})); }
+}
+
+function sla() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(collectie)); } catch(e) {}
+}
+
+function toggleBezit(idx, waarde, event) {
+  if(event) event.stopPropagation();
+  collectie[idx].in_bezit = waarde;
+  sla();
+  renderAlles();
+  toonToast(waarde ? "✅ Toegevoegd aan collectie" : "❌ Verwijderd uit collectie");
+}
+
+function gefilterd(filter) {
+  const q = zoek.toLowerCase();
+  return collectie.filter((p, i) => {
+    p._idx = i;
+    const mz = !q || p.titel.toLowerCase().includes(q) || (p.soort||"").toLowerCase().includes(q);
+    const ms = !filterSoort || p.soort === filterSoort;
+    const mf = filter === "inbezit" ? p.in_bezit : filter === "ontbreekt" ? !p.in_bezit : true;
+    return mz && ms && mf;
+  });
+}
+
+function maakKaart(p, globIdx) {
+  const id = "b"+globIdx;
+  const isOpen = openId === id;
+  const heeftBezit = p.in_bezit;
+  return `<div class="boek-kaart${isOpen?" open":""}" id="${id}" onclick="toggle('${id}')">
+    <div class="boek-hoofd">
+      <div class="boek-status ${heeftBezit?"status-ja":"status-nee"}">${heeftBezit?"✅":"📖"}</div>
+      <div class="boek-info">
+        <div class="boek-titel">${p.titel}</div>
+        <div class="boek-meta">
+          ${p.jaar?`<span class="badge badge-jaar">${p.jaar}</span>`:""}
+          ${p.soort?`<span class="badge badge-soort">${p.soort}</span>`:""}
+          ${p.uitgever?`<span class="badge badge-uitgever">${p.uitgever}</span>`:""}
+        </div>
+      </div>
+    </div>
+    ${isOpen ? `<div class="detail">
+      ${p.bijzonderheden?`<div class="detail-rij"><span class="detail-label">Bijzonderheden</span><span class="detail-waarde">${p.bijzonderheden}</span></div>`:""}
+      <div class="bezit-toggle">
+        <button class="bezit-btn bezit-ja${heeftBezit?" actief":""}" onclick="toggleBezit(${globIdx},true,event)">✅ In bezit</button>
+        <button class="bezit-btn bezit-nee${!heeftBezit?" actief":""}" onclick="toggleBezit(${globIdx},false,event)">❌ Niet in bezit</button>
+      </div>
+    </div>` : ""}
+  </div>`;
+}
+
+function renderLijst(containerId, filterNaam) {
+  const lijst = gefilterd(filterNaam);
+  const el = document.getElementById(containerId);
+  if (!lijst.length) {
+    el.innerHTML = `<div class="leeg"><div style="font-size:48px;margin-bottom:12px">📚</div><p>Geen titels gevonden</p></div>`;
+    return;
+  }
+  el.innerHTML = lijst.map(p => maakKaart(p, collectie.indexOf(p))).join("");
+}
+
+function renderAlles() {
+  const bezit = collectie.filter(p => p.in_bezit).length;
+  const totaal = collectie.length;
+  const pct = Math.round(bezit/totaal*100);
+  document.getElementById("tellerBezit").textContent = bezit+" in bezit";
+  document.getElementById("tellerTotaal").textContent = totaal+" titels";
+  document.getElementById("voortgangFill").style.width = pct+"%";
+  document.getElementById("voortgangPct").textContent = pct+"% compleet ("+bezit+" van "+totaal+")";
+
+  // Chips
+  const soorten = [...new Set(collectie.map(p=>p.soort).filter(Boolean))].sort();
+  document.getElementById("chips").innerHTML =
+    `<button class="chip${!filterSoort?" actief":""}" onclick="setFilter('')">Alle</button>`+
+    soorten.map(s=>`<button class="chip${filterSoort===s?" actief":""}" onclick="setFilter('${s}')">${s}</button>`).join("");
+
+  if (huidigTab === "collectie") renderLijst("lijst", "alle");
+  if (huidigTab === "inbezit") renderLijst("lijstBezit", "inbezit");
+  if (huidigTab === "ontbreekt") renderLijst("lijstOntbreekt", "ontbreekt");
+}
+
+function toggle(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (openId && openId !== id) {
+    const prev = document.getElementById(openId);
+    if(prev) prev.classList.remove("open");
+  }
+  el.classList.toggle("open");
+  openId = el.classList.contains("open") ? id : null;
+  renderAlles();
+  if (openId) setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"nearest"}),50);
+}
+
+function setFilter(s) { filterSoort = s; renderAlles(); }
+function zoekWissen() {
+  document.getElementById("zoekInput").value=""; zoek="";
+  document.getElementById("zoekClear").style.display="none";
+  renderAlles();
+}
+
+document.getElementById("zoekInput").addEventListener("input", function() {
+  zoek = this.value; filterSoort = "";
+  document.getElementById("zoekClear").style.display = zoek?"flex":"none";
+  renderAlles();
+});
+
+function toonTab(id, btn) {
+  ["collectie","inbezit","ontbreekt"].forEach(t => document.getElementById(t).style.display="none");
+  document.getElementById(id).style.display = "block";
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("actief"));
+  btn.classList.add("actief");
+  huidigTab = id;
+  openId = null;
+  renderAlles();
+}
+
+let toastTimer;
+function toonToast(t) {
+  const el = document.getElementById("toast");
+  el.textContent = t; el.classList.add("toon");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove("toon"), 2200);
+}
+
+laad(); renderAlles();
+</script>
+</body>
+</html>
