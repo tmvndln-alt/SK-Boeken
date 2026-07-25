@@ -855,10 +855,12 @@ function updateSyncBadge() {
   syncBadge.textContent = syncMode ? '● gesynchroniseerd' : '';
 }
 
-function initSync() {
+let currentConfigKey = null;
+
+async function initSync() {
   const config = getFirebaseConfig();
   if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
-  if (!config) { syncMode = false; updateSyncBadge(); loadItems(); return; }
+  if (!config) { syncMode = false; currentConfigKey = null; updateSyncBadge(); loadItems(); return; }
   if (typeof firebase === 'undefined') {
     syncMode = false;
     updateSyncBadge();
@@ -866,13 +868,20 @@ function initSync() {
     loadItems();
     return;
   }
+  const configKey = JSON.stringify(config);
+  if (syncMode && configKey === currentConfigKey && firestoreDb) {
+    updateSyncBadge();
+    clearGlobalError();
+    return;
+  }
   try {
     if (!firebase.apps.length) {
       firebase.initializeApp(config);
     } else {
-      firebase.app().delete().catch(() => {});
+      await firebase.app().delete().catch(() => {});
       firebase.initializeApp(config);
     }
+    currentConfigKey = configKey;
     firestoreDb = firebase.firestore();
     if (!persistenceAttempted) {
       persistenceAttempted = true;
@@ -1427,9 +1436,11 @@ function render() {
   });
   grid.querySelectorAll('[data-delete]').forEach((btn) => {
     btn.onclick = async () => {
-      if (!confirm('Deze boek definitief verwijderen?')) return;
+      if (!confirm('Dit boek definitief verwijderen?')) return;
       try {
         await deleteItem(btn.dataset.delete);
+        items = items.filter((i) => i.id !== btn.dataset.delete);
+        render();
       } catch (err) {
         showGlobalError('Verwijderen is niet gelukt.');
       }
@@ -1478,6 +1489,11 @@ async function handleSave() {
 
   try {
     await saveItem(item);
+    const existingIdx = items.findIndex((i) => i.id === item.id);
+    if (existingIdx === -1) items.push(item);
+    else items[existingIdx] = item;
+    items.sort((a, b) => (b.volgnummer || 0) - (a.volgnummer || 0));
+    render();
     closeForm();
   } catch (err) {
     showError('Opslaan is niet gelukt: ' + (err && err.message ? err.message : String(err)));
@@ -2048,8 +2064,10 @@ async function saveBatchAll() {
         datumToegevoegd: new Date().toISOString(),
       };
       await saveItem(item);
+      items.push(item);
     }
-    if (!syncMode) await loadItems();
+    items.sort((a, b) => (b.volgnummer || 0) - (a.volgnummer || 0));
+    render();
     closeBatch();
   } catch (err) {
     showBatchError('Opslaan is niet gelukt. Probeer het opnieuw.');
