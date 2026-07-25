@@ -713,6 +713,17 @@ service cloud.firestore {
         <button type="button" id="clearFirebaseBtn" style="background:none;border:none;color:var(--rust);font-size:12px;padding:0 0 8px;text-decoration:underline;">Synchronisatie stopzetten</button>
         <button class="btn-outline" id="importLocalBtn" type="button" style="margin-top:4px;">Importeer lokale boeken naar synchronisatie</button>
         <p class="settings-text" id="syncStatus"></p>
+
+        <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;">
+        <h2 class="serif" style="font-size:15px;margin:0 0 6px;">Instellingen bewaren als back-up</h2>
+        <p class="settings-text">Safari op de iPhone wist opgeslagen instellingen weleens vanzelf als een site niet aan het beginscherm is toegevoegd. Kopieer hieronder je Gemini-key en Firebase-configuratie als één tekstblokje (bijvoorbeeld naar Notities) — dan kun je het bij dataverlies in één keer terugplakken, zonder weer naar Firebase of Google AI Studio te hoeven.</p>
+        <button class="btn-outline" id="copySettingsBtn" type="button" style="width:100%;margin:6px 0;">Kopieer instellingen als tekst</button>
+        <p class="settings-text" id="copySettingsStatus"></p>
+        <div class="field full">
+          <label>Back-up terugzetten</label>
+          <textarea id="restoreSettingsInput" rows="3" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Plak hier een eerder gekopieerd back-up-blokje..."></textarea>
+        </div>
+        <button class="btn-outline" id="restoreSettingsBtn" type="button" style="width:100%;margin-top:4px;">Herstel vanuit back-up</button>
       </div>
     </div>
     <div class="modal-foot">
@@ -2227,6 +2238,8 @@ function openSettings() {
   firebaseConfigInput.value = config ? JSON.stringify(config, null, 2) : '';
   syncStatus.textContent = syncMode ? 'Synchronisatie is actief op dit apparaat.' : '';
   syncStatus.style.color = 'var(--forest-mid)';
+  document.getElementById('copySettingsStatus').textContent = '';
+  document.getElementById('restoreSettingsInput').value = '';
   updateGeminiStatus();
   settingsOverlay.classList.add('open');
 }
@@ -2237,6 +2250,51 @@ document.getElementById('settingsBtn').onclick = openSettings;
 document.getElementById('closeSettings').onclick = closeSettings;
 document.getElementById('cancelSettings').onclick = closeSettings;
 document.getElementById('importLocalBtn').onclick = importLocalItems;
+
+document.getElementById('copySettingsBtn').onclick = async () => {
+  const statusEl = document.getElementById('copySettingsStatus');
+  const key = getApiKey();
+  const cfg = getFirebaseConfig();
+  if (!key && !cfg) {
+    statusEl.style.color = 'var(--rust)';
+    statusEl.textContent = 'Er is nog niets ingesteld om te kopiëren.';
+    return;
+  }
+  const backup = JSON.stringify({ app: 'bibliotheek', geminiKey: key || '', firebaseConfig: cfg || null });
+  try {
+    await navigator.clipboard.writeText(backup);
+    statusEl.style.color = 'var(--forest-mid)';
+    statusEl.textContent = 'Gekopieerd! Plak dit ergens veilig, bijvoorbeeld in Notities.';
+  } catch (err) {
+    statusEl.style.color = 'var(--rust)';
+    statusEl.textContent = 'Kopiëren naar klembord lukte niet — selecteer en kopieer handmatig: ' + backup;
+  }
+};
+
+document.getElementById('restoreSettingsBtn').onclick = () => {
+  const statusEl = document.getElementById('copySettingsStatus');
+  const raw = document.getElementById('restoreSettingsInput').value.trim();
+  if (!raw) { statusEl.style.color = 'var(--rust)'; statusEl.textContent = 'Plak eerst een back-up-blokje in het veld hierboven.'; return; }
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed.geminiKey) {
+      localStorage.setItem(GEMINI_KEY_STORAGE, parsed.geminiKey);
+      apiKeyInput.value = parsed.geminiKey;
+    }
+    if (parsed.firebaseConfig) {
+      localStorage.setItem(FIREBASE_CONFIG_STORAGE, JSON.stringify(parsed.firebaseConfig));
+      firebaseConfigInput.value = JSON.stringify(parsed.firebaseConfig, null, 2);
+    }
+    updateGeminiStatus();
+    document.getElementById('restoreSettingsInput').value = '';
+    statusEl.style.color = 'var(--forest-mid)';
+    statusEl.textContent = 'Hersteld! Synchronisatie wordt opnieuw opgestart…';
+    initSync();
+  } catch (err) {
+    statusEl.style.color = 'var(--rust)';
+    statusEl.textContent = 'Dit lijkt geen geldig back-up-blokje. Controleer of je alles hebt geplakt.';
+  }
+};
 document.getElementById('clearGeminiBtn').onclick = () => {
   if (!confirm('Gemini API-key verwijderen? AI-herkenning werkt dan niet meer totdat je een nieuwe key invult.')) return;
   localStorage.removeItem(GEMINI_KEY_STORAGE);
