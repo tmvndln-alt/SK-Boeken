@@ -380,6 +380,30 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
   border-radius: 2px;
   font-family: 'IBM Plex Mono', monospace;
 }
+.detail-description-box {
+  background: var(--paper);
+  border-left: 3px solid var(--brass);
+  border-radius: 3px;
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.detail-description-label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brass-dark);
+  font-family: 'IBM Plex Mono', monospace;
+  margin: 0 0 6px;
+}
+.detail-description-text {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-dark);
+  margin: 0;
+  white-space: pre-wrap;
+}
 .settings-text { font-size: 13px; line-height: 1.5; color: var(--text-dark); }
 .batch-modal .modal { max-width: 640px; }
 .batch-drop {
@@ -530,6 +554,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
         <div class="field"><label>Waarde tot (€)</label><input id="f_waardeMax" type="number"></div>
         <div class="field"><label>Aankoopprijs (€)</label><input id="f_aankoopprijs" type="number"></div>
         <div class="field"><label>Locatie in huis</label><input id="f_locatie"></div>
+        <div class="field full"><label>Boekbeschrijving</label><textarea id="f_beschrijving" rows="3" placeholder="Korte inhoud van het boek..."></textarea></div>
         <div class="field full"><label>Notities</label><textarea id="f_notities" rows="2"></textarea></div>
         <div class="field full"><label>AI-toelichting</label><textarea id="f_toelichting" rows="2"></textarea></div>
       </div>
@@ -724,7 +749,7 @@ const firebaseConfigInput = document.getElementById('firebaseConfigInput');
 const syncStatus = document.getElementById('syncStatus');
 const syncBadge = document.getElementById('syncBadge');
 
-const fieldIds = ['titel','auteur','genre','uitgever','jaar','druk','isbn','conditie','waardeMin','waardeMax','aankoopprijs','locatie','notities','toelichting'];
+const fieldIds = ['titel','auteur','genre','uitgever','jaar','druk','isbn','conditie','waardeMin','waardeMax','aankoopprijs','locatie','beschrijving','notities','toelichting'];
 const GEMINI_KEY_STORAGE = 'boekenboek_gemini_key';
 const FIREBASE_CONFIG_STORAGE = 'boekenboek_firebase_config';
 let analyzing = false;
@@ -734,7 +759,7 @@ let unsubscribeSnapshot = null;
 let persistenceAttempted = false;
 
 const IDENTIFY_PROMPT = `Je bent een expert in boeken, met name werk van Stephen King, eerste drukken en verzamelaarsedities. Bekijk de foto van de boekomslag (voor- of achterkant, of titelpagina) goed en geef ALLEEN een JSON-object terug, zonder andere tekst, markdown-opmaak of uitleg eromheen, in exact dit formaat:
-{"titel": "titel van het boek", "auteur": "naam van de auteur, bv. Stephen King", "genre": "vrije omschrijving, bv. horror, thriller, fantasy, non-fictie, korte verhalen", "uitgever": "uitgeverij indien zichtbaar, anders lege string", "jaar": "verschijningsjaar van deze druk/editie indien zichtbaar, anders lege string", "druk": "druk of editie indien te herleiden, bv. '1e druk', 'Book Club editie', 'herdruk', anders lege string", "isbn": "ISBN-nummer indien zichtbaar op de foto, anders lege string", "conditie": "korte inschatting van de staat in enkele woorden", "waardeMin": geheel getal in euro of null, "waardeMax": geheel getal in euro of null, "toelichting": "1 tot 2 zinnen met de redenering achter de inschatting", "vraag": "een korte, concrete vervolgvraag aan de eigenaar als je de druk, editie of conditie niet zeker genoeg kunt aflezen van de foto (bv. over het colofon, drukjaar, of een detail dat niet zichtbaar is) — anders een lege string"}
+{"titel": "titel van het boek", "auteur": "naam van de auteur, bv. Stephen King", "genre": "vrije omschrijving, bv. horror, thriller, fantasy, non-fictie, korte verhalen", "uitgever": "uitgeverij indien zichtbaar, anders lege string", "jaar": "verschijningsjaar van deze druk/editie indien zichtbaar, anders lege string", "druk": "druk of editie indien te herleiden, bv. '1e druk', 'Book Club editie', 'herdruk', anders lege string", "isbn": "ISBN-nummer indien zichtbaar op de foto, anders lege string", "conditie": "korte inschatting van de staat in enkele woorden", "beschrijving": "als je het boek herkent: een korte, eigen samenvatting van het verhaal/de inhoud in 2 tot 3 zinnen, in je eigen woorden (niet overgetypt van de achterkant) — anders lege string", "waardeMin": geheel getal in euro of null, "waardeMax": geheel getal in euro of null, "toelichting": "1 tot 2 zinnen met de redenering achter de inschatting", "vraag": "een korte, concrete vervolgvraag aan de eigenaar als je de druk, editie of conditie niet zeker genoeg kunt aflezen van de foto (bv. over het colofon, drukjaar, of een detail dat niet zichtbaar is) — anders een lege string"}
 Wees realistisch en voorzichtig met waardeschattingen; eerste drukken en gesigneerde exemplaren kunnen aanzienlijk meer waard zijn dan latere drukken, maar het blijven indicaties, geen taxaties. Stel alleen een vraag als dat de inschatting echt zou verbeteren; bij twijfel liever geen vraag.`;
 
 function fmtNum(id) { return 'f_' + id; }
@@ -1067,6 +1092,7 @@ function applyAiSuggestion(s) {
   document.getElementById('f_druk').value = s.druk || '';
   document.getElementById('f_isbn').value = s.isbn || '';
   document.getElementById('f_conditie').value = s.conditie || '';
+  if (s.beschrijving) document.getElementById('f_beschrijving').value = s.beschrijving;
   document.getElementById('f_waardeMin').value = s.waardeMin ?? '';
   document.getElementById('f_waardeMax').value = s.waardeMax ?? '';
   document.getElementById('f_toelichting').value = s.toelichting || '';
@@ -1200,9 +1226,14 @@ function openDetail(item) {
   }
   const datumText = item.datumToegevoegd ? new Date(item.datumToegevoegd).toLocaleDateString('nl-NL') : '';
 
+  const beschrijvingHtml = item.beschrijving
+    ? `<div class="detail-description-box"><p class="detail-description-label">Boekbeschrijving</p><p class="detail-description-text">${escapeHtml(item.beschrijving)}</p></div>`
+    : '';
+
   detailBody.innerHTML = `
     <span class="detail-stamp">${item.inventarisnummer || ''}</span>
     ${photoHtml}
+    ${beschrijvingHtml}
     <div class="detail-grid">
       ${detailField('Auteur', item.auteur)}
       ${detailField('Genre', item.genre)}
@@ -1439,6 +1470,7 @@ async function handleSave() {
     waardeMax: document.getElementById('f_waardeMax').value === '' ? null : Number(document.getElementById('f_waardeMax').value),
     aankoopprijs: document.getElementById('f_aankoopprijs').value === '' ? null : Number(document.getElementById('f_aankoopprijs').value),
     locatie: document.getElementById('f_locatie').value.trim(),
+    beschrijving: document.getElementById('f_beschrijving').value.trim(),
     notities: document.getElementById('f_notities').value.trim(),
     toelichting: document.getElementById('f_toelichting').value.trim(),
     datumToegevoegd: existing ? existing.datumToegevoegd : new Date().toISOString(),
@@ -1484,6 +1516,7 @@ async function handleExport() {
       { header: 'Geschatte waarde max (€)', key: 'waardeMax', width: 16 },
       { header: 'Aankoopprijs (€)', key: 'aankoopprijs', width: 14 },
       { header: 'Locatie in huis', key: 'locatie', width: 18 },
+      { header: 'Boekbeschrijving', key: 'beschrijving', width: 40 },
       { header: 'Notities', key: 'notities', width: 32 },
       { header: 'AI-toelichting', key: 'toelichting', width: 32 },
       { header: 'Datum toegevoegd', key: 'datum', width: 14 },
@@ -1507,6 +1540,7 @@ async function handleExport() {
         waardeMax: it.waardeMax ?? '',
         aankoopprijs: it.aankoopprijs ?? '',
         locatie: it.locatie,
+        beschrijving: it.beschrijving,
         notities: it.notities,
         toelichting: it.toelichting,
         datum: it.datumToegevoegd ? new Date(it.datumToegevoegd).toLocaleDateString('nl-NL') : '',
@@ -1640,6 +1674,22 @@ async function handleExportPdf() {
         doc.text(valueLines, marginX + 50, y);
         y += Math.max(6, valueLines.length * 5);
       });
+
+      if (it.beschrijving) {
+        y += 4;
+        if (y > pageH - 25) { doc.addPage(); y = 20; }
+        doc.setFont('times', 'italic');
+        doc.setFontSize(11);
+        doc.setTextColor(60, 55, 45);
+        const descLines = doc.splitTextToSize(it.beschrijving, contentW - 10);
+        if (y + descLines.length * 5.5 > pageH - 15) { doc.addPage(); y = 20; }
+        doc.setDrawColor(184, 135, 59);
+        doc.setLineWidth(1.2);
+        doc.line(marginX, y - 4, marginX, y + descLines.length * 5.5 - 2);
+        doc.text(descLines, marginX + 6, y);
+        y += descLines.length * 5.5 + 4;
+        doc.setFontSize(10);
+      }
 
       if (it.notities) {
         y += 3;
