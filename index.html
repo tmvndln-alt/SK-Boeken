@@ -178,6 +178,38 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
 .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 3px; }
 .card-body h3 { font-size: 17px; font-weight: 600; color: var(--ink); margin: 0; line-height: 1.2; }
 .tag { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brass-dark); }
+.status-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  margin-top: 3px;
+}
+.status-badge.gelezen { background: rgba(58,87,69,0.14); color: var(--forest-mid); }
+.status-badge.aan-het-lezen { background: rgba(184,135,59,0.16); color: var(--brass-dark); }
+.status-badge.wil-ik-lezen { background: rgba(156,59,46,0.12); color: var(--rust); }
+.serie-progress {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--text-dark);
+}
+.serie-progress .bar-track {
+  height: 6px;
+  background: var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.serie-progress .bar-fill {
+  height: 100%;
+  background: var(--brass);
+}
 .value { font-size: 14px; color: var(--rust); margin: 2px 0 0; }
 .loc { font-size: 12px; color: var(--forest-mid); margin: 2px 0 0; }
 .card-actions { margin-top: 10px; display: flex; gap: 6px; }
@@ -510,12 +542,22 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
     </div>
     <select id="categorySelect" style="border:1px solid var(--line);background:var(--cream);border-radius:3px;padding:9px 10px;font-size:13px;color:var(--text-dark);font-family:'Work Sans',sans-serif;display:none;">
     </select>
+    <select id="statusSelect" style="border:1px solid var(--line);background:var(--cream);border-radius:3px;padding:9px 10px;font-size:13px;color:var(--text-dark);font-family:'Work Sans',sans-serif;">
+      <option value="">Alle leesstatussen</option>
+      <option value="Gelezen">Gelezen</option>
+      <option value="Aan het lezen">Aan het lezen</option>
+      <option value="Wil ik lezen">Wil ik lezen</option>
+    </select>
+    <select id="serieSelect" style="border:1px solid var(--line);background:var(--cream);border-radius:3px;padding:9px 10px;font-size:13px;color:var(--text-dark);font-family:'Work Sans',sans-serif;display:none;">
+    </select>
     <select id="sortSelect" style="border:1px solid var(--line);background:var(--cream);border-radius:3px;padding:9px 10px;font-size:13px;color:var(--text-dark);font-family:'Work Sans',sans-serif;">
       <option value="nieuwste">Nieuwste eerst</option>
       <option value="titel">Naam (A-Z)</option>
       <option value="waarde">Waarde (hoog-laag)</option>
     </select>
   </div>
+
+  <div id="serieProgress" class="serie-progress" style="display:none;"></div>
 
   <div id="emptyState" class="empty-state" style="display:none;">
     <p class="title serif" id="emptyTitle">De boekenkast is nog leeg.</p>
@@ -554,6 +596,18 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
         <div class="field"><label>Waarde tot (€)</label><input id="f_waardeMax" type="number"></div>
         <div class="field"><label>Aankoopprijs (€)</label><input id="f_aankoopprijs" type="number"></div>
         <div class="field"><label>Locatie in huis</label><input id="f_locatie"></div>
+        <div class="field">
+          <label>Leesstatus</label>
+          <select id="f_leesstatus">
+            <option value="">Onbekend</option>
+            <option value="Gelezen">Gelezen</option>
+            <option value="Aan het lezen">Aan het lezen</option>
+            <option value="Wil ik lezen">Wil ik lezen</option>
+          </select>
+        </div>
+        <div class="field"><label>Serie</label><input id="f_serie" placeholder="bv. The Dark Tower"></div>
+        <div class="field"><label>Deel (van serie)</label><input id="f_serieDeel" type="number" placeholder="3"></div>
+        <div class="field"><label>Totaal aantal delen in serie</label><input id="f_serieTotaal" type="number" placeholder="8"></div>
         <div class="field full"><label>Boekbeschrijving</label><textarea id="f_beschrijving" rows="3" placeholder="Korte inhoud van het boek..."></textarea></div>
         <div class="field full"><label>Notities</label><textarea id="f_notities" rows="2"></textarea></div>
         <div class="field full"><label>AI-toelichting</label><textarea id="f_toelichting" rows="2"></textarea></div>
@@ -749,7 +803,7 @@ const firebaseConfigInput = document.getElementById('firebaseConfigInput');
 const syncStatus = document.getElementById('syncStatus');
 const syncBadge = document.getElementById('syncBadge');
 
-const fieldIds = ['titel','auteur','genre','uitgever','jaar','druk','isbn','conditie','waardeMin','waardeMax','aankoopprijs','locatie','beschrijving','notities','toelichting'];
+const fieldIds = ['titel','auteur','genre','uitgever','jaar','druk','isbn','conditie','waardeMin','waardeMax','aankoopprijs','locatie','leesstatus','serie','serieDeel','serieTotaal','beschrijving','notities','toelichting'];
 const GEMINI_KEY_STORAGE = 'boekenboek_gemini_key';
 const FIREBASE_CONFIG_STORAGE = 'boekenboek_firebase_config';
 let analyzing = false;
@@ -1254,6 +1308,9 @@ function openDetail(item) {
       ${detailField('Geschatte waarde', waardeText)}
       ${detailField('Aankoopprijs', item.aankoopprijs ? '€ ' + item.aankoopprijs : '')}
       ${detailField('Locatie in huis', item.locatie)}
+      ${detailField('Leesstatus', item.leesstatus)}
+      ${detailField('Serie', item.serie)}
+      ${detailField('Deel in serie', item.serieDeel ? item.serieDeel + (item.serieTotaal ? ' van ' + item.serieTotaal : '') : '')}
       <div class="full">${detailField('Notities', item.notities)}</div>
       <div class="full">${detailField('AI-toelichting', item.toelichting)}</div>
       <div class="full">${detailField('Toegevoegd op', datumText)}</div>
@@ -1325,6 +1382,8 @@ async function importLocalItems() {
 }
 
 let categoryFilter = '';
+let statusFilter = '';
+let serieFilter = '';
 
 function renderCategorySelect() {
   const counts = {};
@@ -1341,6 +1400,42 @@ function renderCategorySelect() {
   sel.innerHTML = `<option value="">Alle categorieën (${items.length})</option>` +
     cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)} (${counts[c]})</option>`).join('');
   sel.value = categoryFilter;
+}
+
+function renderSerieSelect() {
+  const counts = {};
+  items.forEach((it) => {
+    const s = (it.serie || '').trim();
+    if (!s) return;
+    counts[s] = (counts[s] || 0) + 1;
+  });
+  const series = Object.keys(counts).sort((a, b) => a.localeCompare(b));
+  const sel = document.getElementById('serieSelect');
+  if (!series.length) { sel.style.display = 'none'; sel.innerHTML = ''; serieFilter = ''; return; }
+  sel.style.display = '';
+  if (!series.includes(serieFilter)) serieFilter = '';
+  sel.innerHTML = `<option value="">Alle series</option>` +
+    series.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)} (${counts[s]})</option>`).join('');
+  sel.value = serieFilter;
+}
+
+function renderSerieProgress() {
+  const el = document.getElementById('serieProgress');
+  if (!serieFilter) { el.style.display = 'none'; return; }
+  const boeken = items.filter((it) => (it.serie || '').trim() === serieFilter);
+  const delenInBezit = new Set(boeken.filter((it) => it.serieDeel).map((it) => it.serieDeel)).size;
+  const totaal = boeken.reduce((max, it) => {
+    const t = Number(it.serieTotaal);
+    return t && t > max ? t : max;
+  }, 0);
+  el.style.display = 'block';
+  if (totaal) {
+    const pct = Math.min(100, Math.round((delenInBezit / totaal) * 100));
+    el.innerHTML = `<strong>${escapeHtml(serieFilter)}</strong> — ${delenInBezit} van ${totaal} delen in bezit` +
+      `<div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>`;
+  } else {
+    el.innerHTML = `<strong>${escapeHtml(serieFilter)}</strong> — ${delenInBezit} deel${delenInBezit === 1 ? '' : 'en'} in bezit (totaal aantal delen onbekend)`;
+  }
 }
 
 function sortItems(list) {
@@ -1362,12 +1457,16 @@ function sortItems(list) {
 
 function render() {
   renderCategorySelect();
+  renderSerieSelect();
+  renderSerieProgress();
   checkBackupReminder();
   const q = searchInput.value.trim().toLowerCase();
   let filtered = items.filter((it) => {
     if (categoryFilter && (it.genre || '').trim() !== categoryFilter) return false;
+    if (statusFilter && (it.leesstatus || '') !== statusFilter) return false;
+    if (serieFilter && (it.serie || '').trim() !== serieFilter) return false;
     if (!q) return true;
-    return [it.titel, it.auteur, it.genre, it.uitgever, it.jaar, it.isbn, it.locatie]
+    return [it.titel, it.auteur, it.genre, it.uitgever, it.jaar, it.isbn, it.locatie, it.serie]
       .filter(Boolean).some((v) => v.toLowerCase().includes(q));
   });
   filtered = sortItems(filtered);
@@ -1399,6 +1498,9 @@ function render() {
     const locHtml = it.locatie ? `<p class="loc">${escapeHtml(it.locatie)}</p>` : '';
     const catHtml = it.genre ? `<span class="tag">${escapeHtml(it.genre)}</span>` : '';
     const auteurHtml = it.auteur ? `<p class="loc" style="color:var(--forest-mid);">${escapeHtml(it.auteur)}</p>` : '';
+    const statusClass = it.leesstatus ? it.leesstatus.toLowerCase().replace(/\s+/g, '-') : '';
+    const statusHtml = it.leesstatus ? `<span class="status-badge ${statusClass}">${escapeHtml(it.leesstatus)}</span>` : '';
+    const serieHtml = it.serie ? `<span class="tag">${escapeHtml(it.serie)}${it.serieDeel ? ' · deel ' + escapeHtml(it.serieDeel) : ''}${it.serieTotaal ? '/' + escapeHtml(it.serieTotaal) : ''}</span>` : '';
     return `
       <div class="card" data-view="${it.id}">
         <div class="photo-wrap">
@@ -1410,7 +1512,9 @@ function render() {
           <h3 class="serif">${escapeHtml(it.titel)}</h3>
           ${auteurHtml}
           ${catHtml}
+          ${serieHtml}
           ${locHtml}
+          ${statusHtml}
           <div class="card-actions">
             <button class="btn-outline" data-edit="${it.id}">Bewerken</button>
             <button class="btn-outline danger" data-delete="${it.id}">Verwijder</button>
@@ -1481,6 +1585,10 @@ async function handleSave() {
     waardeMax: document.getElementById('f_waardeMax').value === '' ? null : Number(document.getElementById('f_waardeMax').value),
     aankoopprijs: document.getElementById('f_aankoopprijs').value === '' ? null : Number(document.getElementById('f_aankoopprijs').value),
     locatie: document.getElementById('f_locatie').value.trim(),
+    leesstatus: document.getElementById('f_leesstatus').value,
+    serie: document.getElementById('f_serie').value.trim(),
+    serieDeel: document.getElementById('f_serieDeel').value.trim(),
+    serieTotaal: document.getElementById('f_serieTotaal').value.trim(),
     beschrijving: document.getElementById('f_beschrijving').value.trim(),
     notities: document.getElementById('f_notities').value.trim(),
     toelichting: document.getElementById('f_toelichting').value.trim(),
@@ -1532,6 +1640,10 @@ async function handleExport() {
       { header: 'Geschatte waarde max (€)', key: 'waardeMax', width: 16 },
       { header: 'Aankoopprijs (€)', key: 'aankoopprijs', width: 14 },
       { header: 'Locatie in huis', key: 'locatie', width: 18 },
+      { header: 'Leesstatus', key: 'leesstatus', width: 16 },
+      { header: 'Serie', key: 'serie', width: 20 },
+      { header: 'Deel', key: 'serieDeel', width: 8 },
+      { header: 'Totaal delen', key: 'serieTotaal', width: 10 },
       { header: 'Boekbeschrijving', key: 'beschrijving', width: 40 },
       { header: 'Notities', key: 'notities', width: 32 },
       { header: 'AI-toelichting', key: 'toelichting', width: 32 },
@@ -1556,6 +1668,10 @@ async function handleExport() {
         waardeMax: it.waardeMax ?? '',
         aankoopprijs: it.aankoopprijs ?? '',
         locatie: it.locatie,
+        leesstatus: it.leesstatus || '',
+        serie: it.serie || '',
+        serieDeel: it.serieDeel || '',
+        serieTotaal: it.serieTotaal || '',
         beschrijving: it.beschrijving,
         notities: it.notities,
         toelichting: it.toelichting,
@@ -1678,6 +1794,8 @@ async function handleExportPdf() {
         ['Geschatte waarde', waardeText],
         ['Aankoopprijs', it.aankoopprijs ? `€ ${it.aankoopprijs}` : ''],
         ['Locatie in huis', it.locatie],
+        ['Leesstatus', it.leesstatus],
+        ['Serie', it.serie ? it.serie + (it.serieDeel ? ' (deel ' + it.serieDeel + (it.serieTotaal ? ' van ' + it.serieTotaal : '') + ')' : '') : ''],
         ['Toegevoegd op', it.datumToegevoegd ? new Date(it.datumToegevoegd).toLocaleDateString('nl-NL') : ''],
       ].filter(([, v]) => v);
 
@@ -1891,6 +2009,14 @@ searchInput.addEventListener('input', render);
 document.getElementById('sortSelect').addEventListener('change', render);
 document.getElementById('categorySelect').addEventListener('change', () => {
   categoryFilter = document.getElementById('categorySelect').value;
+  render();
+});
+document.getElementById('statusSelect').addEventListener('change', () => {
+  statusFilter = document.getElementById('statusSelect').value;
+  render();
+});
+document.getElementById('serieSelect').addEventListener('change', () => {
+  serieFilter = document.getElementById('serieSelect').value;
   render();
 });
 overlay.addEventListener('click', (e) => { if (e.target === overlay) closeForm(); });
