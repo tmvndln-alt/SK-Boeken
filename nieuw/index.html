@@ -563,6 +563,13 @@ main{max-width:1240px;padding:20px max(16px,4vw) 60px}
 .detail-description-box{border-left:0;background:var(--cream);border-radius:10px;margin:18px 0 0}.detail-description-label{font:400 14px 'Work Sans',sans-serif;text-transform:none;letter-spacing:0}.detail-description-text{font-size:17px;font-style:normal}
 .extra select{flex:1 1 40%;min-width:0}@media(min-width:760px){.extra select{flex:0 1 240px}}
 .detail-stamp:empty{display:none}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+@media(min-width:620px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:960px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#grid .k,.rij .k{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;height:auto}
+.rij{align-items:stretch}
+.k img,.rij .k img,.k .geen{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;flex:none}
+.k b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.mis{height:auto;min-height:237px}
 </style>
 </head>
 <body>
@@ -1616,12 +1623,7 @@ function renderKast() {
   emptyState.style.display = zichtbaar.length ? 'none' : 'block';
   emptyTitle.textContent = items.length ? 'Niets gevonden.' : 'De boekenkast is nog leeg.';
   emptyHint.textContent = items.length ? 'Probeer een andere zoekterm.' : 'Voeg je eerste boek toe met een foto.';
-  const n = kolommen(), hoog = Array(n).fill(0), kol = Array(n).fill('');
-  zichtbaar.forEach((it) => {
-    const i = hoog.indexOf(Math.min(...hoog)), p = getItemPhotos(it), f = p.length ? foto(p[0]) : { w: 2, h: 1 };
-    kol[i] += kaart(it); hoog[i] += f.h / f.w + 0.4;
-  });
-  grid.innerHTML = kol.map((k) => `<div>${k}</div>`).join('');
+  grid.innerHTML = zichtbaar.map(kaart).join('');
 }
 
 let toonGemist = false;
