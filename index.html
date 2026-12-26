@@ -2,24 +2,23 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Boeken">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1B2A1E">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAFeElEQVR4nO3dsY4cRRCH8bkTDwAxEgkZIjchEokDMoucFIl3QLwDEimBMwhJLRHi3LqM5KSL4Q0gsPao69udnZ6u6a769/eLTpa8O8F35ZrptfZmCeLjzz75d/Q1YL+Hu/ub0dewLMsy7CIIWNuowLu+KRHPqWfch78REcM6Ou7DXpyQseaosN1flJBRwzvsW88XI2bU8m7G5beDkOHBY1o3T2hihhePlpqCJmZ4a21q14gnZPSwZwWpntDEjF72tFYVNDGjt9rmNgdNzBilpj3X59DAaJuCZjpjtK0NXg2amBHFlhZXgyZmRHOtSXZoSLkYNNMZUa21eTZoYkZ0lxpl5YCUZ0EznZHFuVaZ0JDyJGimM7Ipm2VCQwpBQ8pj0KwbyMq2y4SGFIKGlNtlYd1AfqeGmdCQQtCQQtCQcsP+DCVMaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEgJH/Rfb/8cfQkw3r35ffQlrPpg9AVsYaP+9MUXA69kTtEjtlIEbRF3H5kittIFbRG3r6wRW6mDtoh7H4WILZmgrfJGksD/pxZwSTLo0uzTWz1ia4qgrVniniliK33Qf/z0zfLl97/u+rtqcXtE/PaX75YX3/7scDVjpA96Wd5HfTJb3F4Rqwj/HSs1J4U27GXZH7cVMe4jIq6Zyp9/9XXz+x9FKmjLY2qXRsbttRPbkPeuFpGDllg5zrERe8Xdey2JFHEWshP6nCNWkhOPwD2fTLSsFNdEntBTBW1FiTtLxBZBN+jx8dHecWeM2CLoBr0/D31E3K9fvnz8+dVvr5tfb0TEVuSgZW8K9ypvJk+Be07tvWa6uduLoFcc8aSkFhHXSR90y9F3jdN72Klt/9zTyJWCo+8Aek7PSytJ63uPjlhF+qCPCmzPe7caGXHmqWzJPuUYtfOe4/2UowVH30lFuKGLYqYbS9mgrZ43dFGorhTXTBH0ych9u4dZI7amCtpSiZuIn5o2aCtb3ER8GUEXOPrOjaBXRHhSQsR10gfN0bf/e2f+xUkf9LJw9N2Ko+9AOPreR/XGkqPvDjj67if9hL4kwg1dFDPdWMoGbXH0rR/yyRRBn2Q7QKk1a8TWVEFbKnET8VPTBm1li5uILyPoAkffuRH0ighPSoi4DkFvNMvRd3YEXUnx6FsJQTfIfPStKvx3fWfRunoQsw+ChhSChhSChhSChhSChhSChhSChhSChhSChhSChpTwn+Uov+ev99e8Ifb/8i6FD7pkAyfu42SK2EoXtMX09pM14FLqoEtM7zoqEVtSQVtM7+cUAy7JBl2adXrPELE1TdCW8vSeLeDSlEGXMgc+e8Algj4j+npCxJcR9BURpjcBb0fQlXpNbyLeh6AbeE5vAvZB0I5qpzcR+wv/lRQKfvzow8eff/j7n2HXMQOChhQ+Dw0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pBA0ptw939zejLwLw8HB3f8OEhhSChhSChpTbZXm/e4y+EKDFqWEmNKQQNKQ8Bs3agaxsu0xoSCFoSHkSNGsHsimbZUJDyrOgmdLI4lyrTGhIORs0UxrRXWr04oQmakS11iYrB6SsBs2URjTXmrw6oYkaUWxpcdPKQdQYbWuD7NCQsjlopjRGqWmvakITNXqrba565SBq9LKntaY4+dJOHKFlaDbdFDKt4a21qeanHEQNLx4tucbICoI9PIei63NopjVqeTdzWIBMa6w5avgdPlEJG9bR/4p3XRGIe049V9FhOy9xaxt1PxXmJo7Ac4vyQOA/IWqdskhcBaoAAAAASUVORK5CYII=">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAFeElEQVR4nO3dsY4cRRCH8bkTDwAxEgkZIjchEokDMoucFIl3QLwDEimBMwhJLRHi3LqM5KSL4Q0gsPao69udnZ6u6a769/eLTpa8O8F35ZrptfZmCeLjzz75d/Q1YL+Hu/ub0dewLMsy7CIIWNuowLu+KRHPqWfch78REcM6Ou7DXpyQseaosN1flJBRwzvsW88XI2bU8m7G5beDkOHBY1o3T2hihhePlpqCJmZ4a21q14gnZPSwZwWpntDEjF72tFYVNDGjt9rmNgdNzBilpj3X59DAaJuCZjpjtK0NXg2amBHFlhZXgyZmRHOtSXZoSLkYNNMZUa21eTZoYkZ0lxpl5YCUZ0EznZHFuVaZ0JDyJGimM7Ipm2VCQwpBQ8pj0KwbyMq2y4SGFIKGlNtlYd1AfqeGmdCQQtCQQtCQcsP+DCVMaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEghaEgJH/Rfb/8cfQkw3r35ffQlrPpg9AVsYaP+9MUXA69kTtEjtlIEbRF3H5kittIFbRG3r6wRW6mDtoh7H4WILZmgrfJGksD/pxZwSTLo0uzTWz1ia4qgrVniniliK33Qf/z0zfLl97/u+rtqcXtE/PaX75YX3/7scDVjpA96Wd5HfTJb3F4Rqwj/HSs1J4U27GXZH7cVMe4jIq6Zyp9/9XXz+x9FKmjLY2qXRsbttRPbkPeuFpGDllg5zrERe8Xdey2JFHEWshP6nCNWkhOPwD2fTLSsFNdEntBTBW1FiTtLxBZBN+jx8dHecWeM2CLoBr0/D31E3K9fvnz8+dVvr5tfb0TEVuSgZW8K9ypvJk+Be07tvWa6uduLoFcc8aSkFhHXSR90y9F3jdN72Klt/9zTyJWCo+8Aek7PSytJ63uPjlhF+qCPCmzPe7caGXHmqWzJPuUYtfOe4/2UowVH30lFuKGLYqYbS9mgrZ43dFGorhTXTBH0ych9u4dZI7amCtpSiZuIn5o2aCtb3ER8GUEXOPrOjaBXRHhSQsR10gfN0bf/e2f+xUkf9LJw9N2Ko+9AOPreR/XGkqPvDjj67if9hL4kwg1dFDPdWMoGbXH0rR/yyRRBn2Q7QKk1a8TWVEFbKnET8VPTBm1li5uILyPoAkffuRH0ighPSoi4DkFvNMvRd3YEXUnx6FsJQTfIfPStKvx3fWfRunoQsw+ChhSChhSChhSChhSChhSChhSChhSChhSChhSChpTwn+Uov+ev99e8Ifb/8i6FD7pkAyfu42SK2EoXtMX09pM14FLqoEtM7zoqEVtSQVtM7+cUAy7JBl2adXrPELE1TdCW8vSeLeDSlEGXMgc+e8Algj4j+npCxJcR9BURpjcBb0fQlXpNbyLeh6AbeE5vAvZB0I5qpzcR+wv/lRQKfvzow8eff/j7n2HXMQOChhQ+Dw0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pBA0pBA0ptw939zejLwLw8HB3f8OEhhSChhSChpTbZXm/e4y+EKDFqWEmNKQQNKQ8Bs3agaxsu0xoSCFoSHkSNGsHsimbZUJDyrOgmdLI4lyrTGhIORs0UxrRXWr04oQmakS11iYrB6SsBs2URjTXmrw6oYkaUWxpcdPKQdQYbWuD7NCQsjlopjRGqWmvakITNXqrba565SBq9LKntaY4+dJOHKFlaDbdFDKt4a21qeanHEQNLx4tucbICoI9PIei63NopjVqeTdzWIBMa6w5avgdPlEJG9bR/4p3XRGIe049V9FhOy9xaxt1PxXmJo7Ac4vyQOA/IWqdskhcBaoAAAAASUVORK5CYII=">
 <title>Bibliotheek</title>
-<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Bibliotheek%22,%22short_name%22:%22Bibliotheek%22,%22display%22:%22standalone%22,%22start_url%22:%22.%22,%22background_color%22:%22%23EFE7D2%22,%22theme_color%22:%221B2A1E%22}">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap');
 
 :root {
-  --ink: #1B2A1E;
-  --paper: #EFE7D2;
-  --cream: #F8F3E6;
-  --brass: #B8873B;
-  --brass-dark: #8F6B2C;
-  --rust: #9C3B2E;
-  --forest-mid: #3A5745;
-  --text-dark: #241F17;
-  --line: #D9CDAE;
+  color-scheme: light dark;
+  --ink: light-dark(#1B2A1E,#f0e8d4); --paper: light-dark(#EFE7D2,#141d16); --cream: light-dark(#FBF7EC,#1f2b22);
+  --brass: #C6954A; --brass-dark: light-dark(#6b5526,#d3bd8f); --rust: light-dark(#8f3325,#eb9a86);
+  --forest-mid: light-dark(#3A5745,#a9c4b0); --text-dark: light-dark(#241F17,#ece4d0); --line: light-dark(#D3C6A4,#36463a);
 }
 * { box-sizing: border-box; }
 body {
@@ -493,37 +492,114 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .spinner { animation: none; } }
+
+/* ===== Nieuwe vormgeving ===== */
+.kop{background:#1B2A1E;color:#F5EEDC;padding:0;border:0;padding-top:env(safe-area-inset-top)}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.kop .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,48px);align-items:center;padding-block:clamp(16px,3vw,32px)}
+.kop h1{font-size:clamp(32px,6vw,52px);line-height:1.05;color:inherit}
+.kop p{color:#d6cdb2;font-size:14px;margin:6px 0 0}
+.knoppen{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}
+.knoppen button{min-height:44px}
+.knoppen .btn-icon,.knoppen .licht{color:#F5EEDC;border:1px solid #4a6150;background:transparent}
+.knoppen .dropdown-menu{right:auto;left:0}
+.dropdown-menu button{min-height:44px;font-size:15px;border-radius:0;color:var(--ink)}
+#dag{display:block;width:100%;padding:0;text-align:left;position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#33463a}
+#dag img{width:100%;height:100%;object-fit:cover;display:block}
+#dag span{position:absolute;inset:auto 0 0;padding:44px 14px 12px;background:linear-gradient(transparent,#101a12ee);color:#fff;font-size:14px;line-height:1.3;font-weight:400}
+#dag b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 18px/1.15 Fraunces,serif}
+.tabs{position:sticky;top:0;z-index:20;background:#1B2A1E;border-top:1px solid #35483a}
+.tabs .w{display:flex;gap:4px}
+.tabs button{min-height:50px;padding:0 14px;font-size:16px;background:none;color:#e8dfc6;border-radius:0;border-bottom:3px solid transparent}
+.tabs button[aria-current=page]{border-color:#C6954A;color:#fff}
+.tabs #addTab{margin-left:auto}
+main{max-width:1240px;padding:20px max(16px,4vw) 60px}
+.zoek{display:grid;grid-template-columns:1fr auto;gap:10px}
+.zoek input,.zoek select{min-height:46px;border:1px solid var(--line);border-radius:8px;background:var(--cream);color:var(--ink);padding:0 12px;font:16px 'Work Sans',sans-serif;width:100%;min-width:0}
+.groepen{display:flex;gap:8px;overflow-x:auto;padding:14px 2px;scrollbar-width:none}
+.groepen button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font-size:15px}
+.groepen button[aria-pressed=true]{background:#C6954A;color:#1B2A1E;border-color:#C6954A;font-weight:600}
+.groepen i{font-style:normal;opacity:.7}
+#grid{display:flex;gap:12px;align-items:flex-start}#grid>div{flex:1;min-width:0;display:grid;gap:12px}
+.k{display:block;width:100%;padding:0;text-align:left;background:var(--cream);border-radius:10px;overflow:hidden;position:relative;font-weight:400}
+.k img{display:block;width:100%;height:auto;background:var(--line)}
+.k .geen{display:grid;place-items:center;height:130px;padding:0;background:var(--line)}
+.k>span{display:block;padding:10px 12px 12px;font-size:14px;color:var(--brass-dark);line-height:1.35}
+.k b{display:block;font:600 16px/1.2 Fraunces,serif;color:var(--ink);margin-bottom:3px;overflow-wrap:break-word;hyphens:auto}
+.k em{position:absolute;top:8px;right:8px;font-style:normal;font-size:13px;background:#101a12cc;color:#fff;border-radius:10px;padding:1px 8px}
+.dec{margin-bottom:30px}.dec h2{font:600 30px/1.1 Fraunces,serif;margin:0 0 10px}.dec h2 small{font:400 15px 'Work Sans',sans-serif;color:var(--brass-dark);margin-left:8px}
+.rij{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding-bottom:8px;margin-right:calc(-1*max(16px,4vw))}
+.rij .k{flex:none;width:158px}.rij .k img{height:158px;object-fit:cover}
+#detailOverlay{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--paper);color:var(--text-dark)}
+#d-in{min-height:100%;display:grid;grid-template-rows:auto 1fr}
+#d-foto{background:#101a12;position:relative;height:56vh}
+#d-foto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#d-foto .rond{position:absolute;width:48px;height:48px;padding:0;justify-content:center;border-radius:50%;background:#F5EEDCe6;color:#1B2A1E;font-size:22px;line-height:1}
+#closeDetail{top:calc(14px + env(safe-area-inset-top));right:14px}#vorige{left:12px;bottom:14px}#volgende{right:12px;bottom:14px}
+#d-strip{position:absolute;bottom:14px;left:70px;right:70px;display:flex;justify-content:center;gap:6px}
+#d-strip button{padding:0;width:44px;height:48px;border-radius:6px;overflow:hidden;border:2px solid transparent}#d-strip button[aria-current=true]{border-color:#C6954A}
+#d-strip img{width:100%;height:100%;object-fit:cover}
+#d-t{padding:22px max(18px,4vw) calc(30px + env(safe-area-inset-bottom))}#d-t h2{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:4px 0 0;overflow-wrap:break-word;color:var(--ink)}
+#d-t .detail-grid{margin:18px 0 22px;gap:14px 16px}.detail-field-label{font:400 14px 'Work Sans',sans-serif;text-transform:none;letter-spacing:0}.detail-field-value{font-size:16px;overflow-wrap:break-word}
+#d-knoppen{display:flex;flex-wrap:wrap;gap:8px}#d-knoppen button{min-height:46px;font-size:15px}
+.field label{font:400 14px 'Work Sans',sans-serif;text-transform:none;letter-spacing:0}
+.field input,.field textarea,.field select,.batch-card input,#qrScope,#qrLayout{font:16px 'Work Sans',sans-serif;min-height:44px;background:var(--cream);color:var(--text-dark);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
+.modal{border-radius:12px}.modal-foot button,.ai-btn{min-height:46px;font-size:15px}.modal-head button{min-width:44px;min-height:44px;justify-content:center}
+.vakken{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vak{aspect-ratio:3/4;border:2px dashed #C6954A;border-radius:10px;background:var(--paper);color:var(--ink);padding:8px;font-size:14px;justify-content:center;text-align:center;font-weight:400}
+.photo-thumb{height:auto;aspect-ratio:3/4;border-radius:10px}.photo-thumb .cover-tag{top:3px;bottom:auto;font:13px 'Work Sans',sans-serif;background:#101a12cc;color:#fff}
+.photo-thumb .remove-btn{width:34px;height:34px}.photo-thumb-move button,.photo-thumb-move span{width:34px;height:34px}
+.ai-uit{background:var(--paper);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:15px;line-height:1.45}
+.ai-uit div{display:flex;justify-content:space-between;gap:10px;padding:5px 0}.ai-uit p{margin:8px 0 0}
+.z{font-size:13px;font-weight:600;border-radius:12px;padding:1px 9px;background:#d6e2c4;color:#1f3a1c}.z.waarschijnlijk{background:#f0d9a8;color:#533807}.z.gok{background:#f0c9bd;color:#6a1f13}
+.btn-brass{color:#1B2A1E}.error-box{background:light-dark(#F4E4DE,#40241d)}.btn-outline{background:transparent}
+:focus-visible{outline:3px solid #C6954A;outline-offset:2px}[hidden]{display:none!important}
+@media(max-width:600px){.kop .w{grid-template-columns:1fr}#dag{aspect-ratio:16/9}.batch-card-row{flex-direction:column}}
+@media(max-width:420px){.tabs button{padding:0 9px;font-size:15px}}
+@media(min-width:760px){#d-in{grid-template:1fr/1.3fr 1fr;height:100%}#d-foto{height:100%}#d-t{overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center}}
+.extra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.extra select,.extra button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--cream);color:var(--ink);padding:0 12px;font:16px 'Work Sans',sans-serif;max-width:100%}
+.serie-progress{border-radius:8px;font-size:15px}
+.k .st{display:inline-block;margin-top:5px;font-size:13px;font-weight:600;border-radius:12px;padding:1px 9px;background:#d6e2c4;color:#1f3a1c}.k .st.aan{background:#f0d9a8;color:#533807}.k .st.wil{background:#e3dcc8;color:#4a4330}
+.mis{flex:none;width:158px;height:158px;border:2px dashed var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;color:var(--brass-dark)}
+.mis b{font:600 16px/1.2 Fraunces,serif;color:var(--ink);overflow-wrap:break-word}
+.detail-description-box{border-left:0;background:var(--cream);border-radius:10px;margin:18px 0 0}.detail-description-label{font:400 14px 'Work Sans',sans-serif;text-transform:none;letter-spacing:0}.detail-description-text{font-size:17px;font-style:normal}
+.extra select{flex:1 1 40%;min-width:0}@media(min-width:760px){.extra select{flex:0 1 240px}}
+.detail-stamp:empty{display:none}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+@media(min-width:620px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:960px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#grid .k,.rij .k{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;height:auto}
+.rij{align-items:stretch}
+.k img,.rij .k img,.k .geen{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;flex:none}
+.k b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.mis{height:auto;min-height:237px}
+.terug{display:inline-flex;align-items:center;min-height:44px;color:#e6c78f;text-decoration:none;font-weight:600;font-size:16px}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <div>
-      <p class="eyebrow mono">Stephen King-collectie</p>
-      <h1 class="serif">Bibliotheek</h1>
-      <p class="mono" id="syncBadge" style="font-size:11px;color:var(--forest-mid);margin:4px 0 0;"></p>
-    </div>
-    <div class="btn-row">
-      <button class="btn-icon" id="settingsBtn" title="AI-instellingen" aria-label="AI-instellingen">⚙</button>
+<header class="kop"><div class="w">
+  <div>
+    <a class="terug" href="../verzameling/">‹ Verzameling</a>
+    <h1 class="serif">Bibliotheek</h1>
+    <p><span id="telling"></span> <span id="syncBadge"></span></p>
+    <div class="knoppen">
       <div class="dropdown-wrap">
-        <button class="btn-brass" id="exportMenuBtn">⬇ Exporteren ▾</button>
+        <button class="licht" id="exportMenuBtn">Exporteren ▾</button>
         <div class="dropdown-menu" id="exportMenu">
-          <button type="button" id="exportPdfBtn">Naar PDF</button>
           <button type="button" id="exportBtn">Naar Excel</button>
+          <button type="button" id="exportPdfBtn">Naar PDF</button>
           <button type="button" id="exportInsuranceBtn">Verzekeringsrapport</button>
         </div>
       </div>
-      <div class="dropdown-wrap">
-        <button class="btn-primary" id="addMenuBtn">+ Toevoegen ▾</button>
-        <div class="dropdown-menu" id="addMenu">
-          <button type="button" id="addBtn">Nieuw boek</button>
-          <button type="button" id="batchAddBtn">Batch toevoegen</button>
-        </div>
-      </div>
+      <button class="btn-icon" id="settingsBtn">Instellingen</button>
     </div>
   </div>
-</header>
+  <button id="dag" hidden></button>
+</div></header>
+<nav class="tabs"><div class="w"><button data-tab="kast" aria-current="page">De kast</button><button data-tab="tijd">Door de tijd</button>
+  <div class="dropdown-wrap" id="addTab" style="margin-left:auto"><button id="addMenuBtn">+ Toevoegen</button>
+    <div class="dropdown-menu" id="addMenu"><button type="button" id="addBtn">Nieuw boek</button><button type="button" id="batchAddBtn">Batch toevoegen</button></div></div></div></nav>
 
 <main>
   <div id="globalError" class="error-box" style="max-width:600px;margin-bottom:16px;"></div>
@@ -535,36 +611,16 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
     </div>
   </div>
 
-  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px;">
-    <div class="search-wrap" style="margin-bottom:0;">
-      <span class="search-icon">🔍</span>
-      <input id="searchInput" type="text" placeholder="Zoek op titel, auteur, genre, locatie…">
-    </div>
-    <select id="categorySelect" style="border:1px solid var(--line);background:var(--cream);border-radius:3px;padding:9px 10px;font-size:13px;color:var(--text-dark);font-family:'Work Sans',sans-serif;display:none;">
-    </select>
-    <select id="statusSelect" style="border:1px solid var(--line);background:var(--cream);border-radius:3px;padding:9px 10px;font-size:13px;color:var(--text-dark);font-family:'Work Sans',sans-serif;">
-      <option value="">Alle leesstatussen</option>
-      <option value="Gelezen">Gelezen</option>
-      <option value="Aan het lezen">Aan het lezen</option>
-      <option value="Wil ik lezen">Wil ik lezen</option>
-    </select>
-    <select id="serieSelect" style="border:1px solid var(--line);background:var(--cream);border-radius:3px;padding:9px 10px;font-size:13px;color:var(--text-dark);font-family:'Work Sans',sans-serif;display:none;">
-    </select>
-    <select id="sortSelect" style="border:1px solid var(--line);background:var(--cream);border-radius:3px;padding:9px 10px;font-size:13px;color:var(--text-dark);font-family:'Work Sans',sans-serif;">
-      <option value="nieuwste">Nieuwste eerst</option>
-      <option value="titel">Naam (A-Z)</option>
-      <option value="waarde">Waarde (hoog-laag)</option>
-    </select>
-  </div>
-
-  <div id="serieProgress" class="serie-progress" style="display:none;"></div>
-
-  <div id="emptyState" class="empty-state" style="display:none;">
-    <p class="title serif" id="emptyTitle">De boekenkast is nog leeg.</p>
-    <p class="hint mono" id="emptyHint">Voeg je eerste boek toe met een foto.</p>
-  </div>
-
-  <div id="grid" class="grid"></div>
+  <section id="v-kast">
+    <div class="zoek"><input id="searchInput" type="search" placeholder="Zoek op titel, serie, plek" aria-label="Zoeken">
+      <select id="sortSelect" aria-label="Volgorde"><option value="nieuwste">Nieuwste</option><option value="naam">Titel</option><option value="waarde">Waarde</option><option value="oud">Eerste uitgave</option></select></div>
+    <div class="groepen" id="groepen"></div>
+    <div class="extra"><select id="statusSelect" aria-label="Leesstatus"><option value="">Gelezen of niet</option><option>Gelezen</option><option>Aan het lezen</option><option>Wil ik lezen</option><option value="-">Nog niet ingevuld</option></select><select id="serieSelect" aria-label="Serie"></select></div>
+    <div id="serieProgress" class="serie-progress" style="display:none;"></div>
+    <div id="emptyState" class="empty-state" style="display:none;"><p class="title serif" id="emptyTitle"></p><p class="hint" id="emptyHint"></p></div>
+    <div id="grid"></div>
+  </section>
+  <section id="v-tijd" hidden></section>
 </main>
 
 <div class="overlay" id="overlay">
@@ -577,7 +633,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
       <div class="error-box" id="errorBox"></div>
 
       <div>
-        <label class="mono" style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--brass-dark);display:block;margin-bottom:6px;">Foto's (max 5)</label>
+        <label style="font-size:14px;color:var(--brass-dark);display:block;margin-bottom:6px;">Foto's (max 5)</label>
         <div id="photoArea"></div>
         <input type="file" id="fileInput" accept="image/*" multiple style="display:none;">
         <div id="aiArea"></div>
@@ -588,7 +644,9 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
         <div class="field"><label>Auteur</label><input id="f_auteur" placeholder="Stephen King"></div>
         <div class="field"><label>Genre</label><input id="f_genre"></div>
         <div class="field"><label>Uitgever</label><input id="f_uitgever"></div>
-        <div class="field"><label>Jaar</label><input id="f_jaar"></div>
+        <div class="field"><label>Jaar van deze druk</label><input id="f_jaar" inputmode="numeric"></div>
+        <div class="field"><label>Eerste uitgave</label><input id="f_eersteUitgave" inputmode="numeric"></div>
+        <div class="field"><label>Groep</label><select id="f_groep"></select></div>
         <div class="field"><label>Druk / editie</label><input id="f_druk"></div>
         <div class="field"><label>ISBN</label><input id="f_isbn"></div>
         <div class="field"><label>Staat</label><input id="f_conditie"></div>
@@ -615,24 +673,17 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
     </div>
     <div class="modal-foot">
       <button class="btn-outline" id="cancelBtn">Annuleren</button>
-      <button class="btn-primary" id="saveBtn">Bewaar in boekenboek</button>
+      <button class="btn-primary" id="saveBtn">Bewaar</button>
     </div>
   </div>
 </div>
 
-<div class="overlay" id="detailOverlay">
-  <div class="modal">
-    <div class="modal-head">
-      <h2 class="serif" id="detailTitle">Boek</h2>
-      <button id="closeDetail">✕</button>
-    </div>
-    <div class="modal-body" id="detailBody"></div>
-    <div class="modal-foot">
-      <button class="btn-outline" id="detailCloseBtn">Sluiten</button>
-      <button class="btn-primary" id="detailEditBtn">Bewerken</button>
-    </div>
-  </div>
-</div>
+<dialog id="detailOverlay" aria-labelledby="detailTitle"><div id="d-in">
+  <div id="d-foto"><img id="d-img" alt=""><div id="d-strip"></div>
+    <button class="rond" id="closeDetail" aria-label="Sluiten">✕</button><button class="rond" id="vorige" aria-label="Vorig boek">‹</button><button class="rond" id="volgende" aria-label="Volgend boek">›</button></div>
+  <div id="d-t"><div><span class="detail-stamp" id="d-nr"></span><h2 class="serif" id="detailTitle"></h2></div><div id="detailBody"></div>
+    <div id="d-knoppen"><button class="btn-primary" id="detailEditBtn">Bewerken</button><button class="btn-outline danger" id="detailDelBtn">Verwijderen</button><button class="btn-outline" id="detailCloseBtn">Sluiten</button></div></div>
+</div></dialog>
 
 <div class="overlay batch-modal" id="batchOverlay">
   <div class="modal">
@@ -661,7 +712,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
 <div class="overlay settings-modal" id="settingsOverlay">
   <div class="modal">
     <div class="modal-head">
-      <h2 class="serif">AI-herkenning</h2>
+      <h2 class="serif">Instellingen</h2>
       <button id="closeSettings">✕</button>
     </div>
     <div class="modal-body">
@@ -690,22 +741,12 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
         </p>
         <ol class="settings-text" style="padding-left:18px;margin:6px 0;">
           <li>Nieuw project aanmaken (naam maakt niet uit)</li>
-          <li>Linksmenu → Databases & Storage → Firestore → "Create database" → kies een regio dichtbij (bv. europe-west) → start in testmodus</li>
-          <li>Tabblad "Rules" → vervang de inhoud door de open regels hieronder → Publiceren</li>
+          <li>Linksmenu → Databases & Storage → Firestore → "Create database" → kies een regio dichtbij (bv. europe-west)</li>
+          <li>Zet inloggen met e-mail aan en laat in de databaseregels alleen je eigen account toe</li>
           <li>⚙ Project settings → onderaan "Your apps" → webapp toevoegen (`</>`-icoon) → kopieer het hele <span class="mono">firebaseConfig</span>-object</li>
           <li>Plak dat object hieronder en bewaar. Doe dit op elk apparaat met dezelfde config.</li>
         </ol>
-        <pre class="mono" style="background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:8px 10px;font-size:11px;overflow-x:auto;white-space:pre-wrap;">rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if true;
-    }
-  }
-}</pre>
-        <p class="settings-text" style="color:var(--rust);">
-          Let op: deze regels maken de database open voor iedereen die de configuratie kent. Voor een privéverzameling is dat een aanvaardbaar risico zolang je de config niet deelt, maar het is geen echte beveiliging.
-        </p>
+        <p class="settings-text">Zet de database nooit open voor iedereen. Je bestaande regels hoef je voor deze versie niet te wijzigen.</p>
         <div class="field full">
           <label>Firebase-configuratie</label>
           <textarea id="firebaseConfigInput" rows="6" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", ...}'></textarea>
@@ -790,6 +831,83 @@ async function dbDelete(id) {
   });
 }
 
+// ---------- Groepen en jaar van eerste uitgave ----------
+const GROEPEN = ['Romans', 'Donkere Toren', 'Verhalen en novellen', 'Over King'];
+function autoGroep(it) {
+  const alles = [it.titel, it.serie].join(' ').toLowerCase(), genre = (it.genre || '').toLowerCase();
+  if (/non-fictie|naslag/.test(genre)) return 'Over King';
+  if (/donkere toren|dark tower/.test(alles)) return 'Donkere Toren';
+  if (/verhalen|novelle/.test(genre)) return 'Verhalen en novellen';
+  return 'Romans';
+}
+function groepVan(it) { return GROEPEN.includes(it.groep) ? it.groep : autoGroep(it); }
+
+// Eerste (Engelstalige) uitgave in boekvorm. De eerste titel wordt getoond, de rest zijn andere schrijfwijzen.
+const KING = [
+  [1974, 'Carrie'], [1975, 'Bezeten stad', "Salem's Lot"], [1977, 'De Shining', 'The Shining'], [1978, 'Satanskinderen', 'Night Shift', 'Trucks'], [1978, 'De beproeving', 'The Stand'],
+  [1979, 'De marathon', 'The Long Walk'], [1979, 'Dodelijk dilemma', 'The Dead Zone'], [1980, 'Ogen van vuur', 'Firestarter'], [1980, 'The Mist', 'The Mist - Duistere krachten', 'Dichte mist'], [1981, 'Cujo'], [1981, 'Danse Macabre'],
+  [1982, 'De Scherpschutter', 'The Gunslinger'], [1982, '4 Seizoenen', 'Vier seizoenen', 'Different Seasons', 'De ontsnapping / De leerling'], [1983, 'Christine'], [1983, 'Dodenwake', 'Pet Sematary'], [1983, 'Silver Bullet', 'Silver Bullet (Het uur van de weerwolf)', 'Het uur van de weerwolf'],
+  [1984, 'De Talisman', 'The Talisman', 'Andere werelden dan deze (De Talisman & Zwart Huis)'], [1984, 'De Vervloeking', 'Thinner'], [1984, 'De ogen van de draak', 'Ogen van de draak', 'The Eyes of the Dragon'],
+  [1985, 'Duistere Krachten', 'Skeleton Crew', 'Het Rak en andere verhalen'], [1985, '4x Stephen King', '4 x Stephen King', 'The Bachman Books'], [1986, 'Het', 'It'], [1987, 'Misery'], [1987, 'Het Teken van Drie', 'The Drawing of the Three'], [1987, 'De Gloed', 'The Tommyknockers'],
+  [1989, 'De Duistere Kant', 'The Dark Half'], [1990, 'Tweeduister', 'Secret Window / Tweeduister', 'Four Past Midnight'], [1990, 'Schemerwereld'], [1991, 'Het Verloren Rijk', 'The Waste Lands'], [1991, 'De Noodzaak', 'Needful Things'],
+  [1992, 'De Spelbreker', "Gerald's Game"], [1992, 'Dolores Claiborne'], [1993, 'Nachtmerries en Droomlandschappen', 'Nightmares & Dreamscapes'], [1994, 'Insomnia'], [1995, 'Rosie', 'Rose Madder'],
+  [1996, 'The Green Mile', 'The Green Mile (De Groene Mijl)', 'De Green Mile', 'De Groene Mijl'], [1996, 'Desperation'], [1996, 'De regelaars', 'The Regulators'], [1997, 'Tovenaarsglas', 'Tovenaarsglas (De Donkere Toren 4)', 'Wizard and Glass'],
+  [1998, 'Vel over been', 'Bag of Bones'], [1999, 'Het meisje dat hield van Tom Gordon', 'The Girl Who Loved Tom Gordon'], [1999, 'Harten in Atlantis', 'Hearts in Atlantis'], [1999, 'De storm van de eeuw', 'Storm of the Century'],
+  [2000, 'Over leven en schrijven', 'On Writing'], [2000, 'Achtbaan', 'Riding the Bullet'], [2001, 'Dromenvanger', 'Dreamcatcher'], [2001, 'Zwart Huis', 'Black House'], [2002, 'Het geheim van de Buick', 'From a Buick 8'], [2002, 'Alles is Eventueel', "Everything's Eventual"],
+  [2003, 'Wolven van de Calla', 'Wolven van de Calla (De Donkere Toren 5)', 'Wolves of the Calla'], [2004, 'Een lied van Susannah', 'De Donkere Toren VI: Een lied van Susannah', 'Song of Susannah'], [2004, 'De Donkere Toren', 'The Dark Tower'],
+  [2005, 'De Colorado Kid', 'The Colorado Kid'], [2006, 'Mobiel', 'Cell'], [2006, "Lisey's Verhaal", "Lisey's Story"], [2007, 'Blaze'], [2008, 'Duma', 'Duma Key'], [2008, 'Na zonsondergang', 'Just After Sunset'],
+  [2009, 'Under the Dome', 'Under the Dome (Gevangen)', 'Gevangen'], [2009, 'King Goes to the Movies', 'King Goes to the Movies: Vijf verfilmde verhalen', 'Stephen King Goes to the Movies'], [2010, 'Aardedonker zonder sterren', 'Full Dark, No Stars'], [2010, 'Eenmalige zonde', 'Blockade Billy'],
+  [2011, '22-11-1963', '11/22/63', '11.22.1963'], [2012, 'De wind door het sleutelgat', 'De Donkere Toren: De wind door het sleutelgat', 'The Wind Through the Keyhole'], [2013, 'Joyland'], [2013, 'Dr. Sleep', 'Doctor Sleep'],
+  [2014, 'Mr. Mercedes'], [2014, 'Revival'], [2015, 'De eerlijke vinder', 'Finders Keepers'], [2015, 'De Bazaar van Boze Dromen', 'The Bazaar of Bad Dreams'], [2016, 'Wisseling van de wacht', 'End of Watch'], [2017, 'Schone Slaapsters', 'Sleeping Beauties'], [2017, 'De Gwendy Trilogie', 'Gwendy-trilogie', "Gwendy's Button Box"],
+  [2018, 'De Buitenstaander', 'The Outsider'], [2018, 'Verlichting', 'Elevation'], [2019, 'Het Instituut', 'The Institute'], [2020, 'If It Bleeds'], [2021, 'Later'], [2021, 'Billy Summers'], [2022, 'Fairy Tale'], [2023, 'Holly'], [2024, 'Duistere zaken', 'You Like It Darker'], [2025, 'Vrees niet', 'Never Flinch'], [2025, 'Hans en Grietje', 'Hansel and Gretel'],
+];
+const kaal = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '');
+const KING_OP_TITEL = new Map();
+KING.forEach((k) => k.slice(1).forEach((t) => KING_OP_TITEL.set(kaal(t), k)));
+KING_OP_TITEL.set(kaal('Het pad naar De Donkere Toren: Alles over Stephen Kings Magnum Opus'), [2004, '']);
+function eersteUitgave(it) {
+  const eigen = String(it.eersteUitgave || '').match(/(1[89]|20)\d\d/);
+  if (eigen) return Number(eigen[0]);
+  const k = KING_OP_TITEL.get(kaal(it.titel));
+  return k ? k[0] : null;
+}
+function decenniumVan(it) { const j = eersteUitgave(it); return j ? Math.floor(j / 10) * 10 : null; }
+
+const titelVan = (it) => it.titel || 'Zonder titel';
+const anderAuteur = (it) => (it.auteur && kaal(it.auteur) !== 'stephenking' ? it.auteur : '');
+function onderVan(it) {
+  const st = { 'Gelezen': '', 'Aan het lezen': 'aan', 'Wil ik lezen': 'wil' };
+  return escapeHtml([anderAuteur(it), eersteUitgave(it)].filter(Boolean).join(' · ')) + (it.leesstatus in st ? `<br><i class="st ${st[it.leesstatus]}" style="font-style:normal">${escapeHtml(it.leesstatus)}</i>` : '');
+}
+const zoekTekst = (it) => [it.inventarisnummer, it.titel, it.auteur, it.genre, groepVan(it), it.uitgever, it.jaar, eersteUitgave(it), it.druk, it.isbn, it.locatie, it.serie, it.notities].filter(Boolean).join(' ').toLowerCase();
+// Foto's staan als lange tekst in de database. Eén keer omzetten houdt het bladeren vlot.
+const fotoCache = new Map();
+function foto(src) {
+  if (fotoCache.has(src)) return fotoCache.get(src);
+  let uit = { url: src, w: 3, h: 4 };
+  const m = /^data:(image\/[\w.+-]+);base64,(.*)$/s.exec(src || '');
+  if (m) {
+    try {
+      const ruw = atob(m[2]), b = new Uint8Array(ruw.length);
+      for (let i = 0; i < ruw.length; i++) b[i] = ruw.charCodeAt(i);
+      uit.url = URL.createObjectURL(new Blob([b], { type: m[1] }));
+      if (b[0] === 0xFF && b[1] === 0xD8) {
+        for (let i = 2; i < b.length - 9 && b[i] === 0xFF;) {
+          const t = b[i + 1];
+          if (t >= 0xC0 && t <= 0xCF && t !== 0xC4 && t !== 0xC8 && t !== 0xCC) { uit.h = b[i + 5] * 256 + b[i + 6]; uit.w = b[i + 7] * 256 + b[i + 8]; break; }
+          i += 2 + b[i + 2] * 256 + b[i + 3];
+        }
+      }
+    } catch (e) { /* dan de oorspronkelijke bron gebruiken */ }
+  }
+  fotoCache.set(src, uit);
+  return uit;
+}
+function ruimFotosOp() {
+  const nodig = new Set(items.flatMap(getItemPhotos));
+  fotoCache.forEach((f, src) => { if (!nodig.has(src)) { if (f.url !== src) URL.revokeObjectURL(f.url); fotoCache.delete(src); } });
+}
+
 // ---------- State ----------
 let items = [];
 let editingId = null;
@@ -815,7 +933,7 @@ const firebaseConfigInput = document.getElementById('firebaseConfigInput');
 const syncStatus = document.getElementById('syncStatus');
 const syncBadge = document.getElementById('syncBadge');
 
-const fieldIds = ['titel','auteur','genre','uitgever','jaar','druk','isbn','conditie','waardeMin','waardeMax','aankoopprijs','locatie','leesstatus','serie','serieDeel','serieTotaal','beschrijving','notities','toelichting'];
+const fieldIds = ['titel','auteur','genre','uitgever','jaar','eersteUitgave','groep','druk','isbn','conditie','waardeMin','waardeMax','aankoopprijs','locatie','leesstatus','serie','serieDeel','serieTotaal','beschrijving','notities','toelichting'];
 const GEMINI_KEY_STORAGE = 'boekenboek_gemini_key';
 const FIREBASE_CONFIG_STORAGE = 'boekenboek_firebase_config';
 let analyzing = false;
@@ -824,9 +942,10 @@ let firestoreDb = null;
 let unsubscribeSnapshot = null;
 let persistenceAttempted = false;
 
-const IDENTIFY_PROMPT = `Je bent een expert in boeken, met name werk van Stephen King, eerste drukken en verzamelaarsedities. Bekijk de foto van de boekomslag (voor- of achterkant, of titelpagina) goed en geef ALLEEN een JSON-object terug, zonder andere tekst, markdown-opmaak of uitleg eromheen, in exact dit formaat:
-{"titel": "titel van het boek", "auteur": "naam van de auteur, bv. Stephen King", "genre": "vrije omschrijving, bv. horror, thriller, fantasy, non-fictie, korte verhalen", "uitgever": "uitgeverij indien zichtbaar, anders lege string", "jaar": "verschijningsjaar van deze druk/editie indien zichtbaar, anders lege string", "druk": "druk of editie indien te herleiden, bv. '1e druk', 'Book Club editie', 'herdruk', anders lege string", "isbn": "ISBN-nummer indien zichtbaar op de foto, anders lege string", "conditie": "korte inschatting van de staat in enkele woorden", "beschrijving": "als je het boek herkent: een korte, eigen samenvatting van het verhaal/de inhoud in 2 tot 3 zinnen, in je eigen woorden (niet overgetypt van de achterkant) — anders lege string", "waardeMin": geheel getal in euro of null, "waardeMax": geheel getal in euro of null, "toelichting": "1 tot 2 zinnen met de redenering achter de inschatting", "vraag": "een korte, concrete vervolgvraag aan de eigenaar als je de druk, editie of conditie niet zeker genoeg kunt aflezen van de foto (bv. over het colofon, drukjaar, of een detail dat niet zichtbaar is) — anders een lege string"}
-Wees realistisch en voorzichtig met waardeschattingen; eerste drukken en gesigneerde exemplaren kunnen aanzienlijk meer waard zijn dan latere drukken, maar het blijven indicaties, geen taxaties. Stel alleen een vraag als dat de inschatting echt zou verbeteren; bij twijfel liever geen vraag.`;
+const IDENTIFY_PROMPT = `Je bent een expert in boeken, met name werk van Stephen King, eerste drukken en verzamelaarsedities. Alle foto's hieronder tonen hetzelfde boek. Gebruik ze samen: de voorkant voor titel en editie, het colofon voor uitgever, druk, jaar en ISBN, de overige foto's voor de staat.
+Geef ALLEEN een JSON-object terug, zonder andere tekst of markdown, in exact dit formaat:
+{"titel": "titel zoals op het boek", "auteur": "naam van de auteur", "genre": "bv. horror, thriller, korte verhalen, non-fictie", "gelezenTekst": "tekst uit het colofon over druk, jaar of ISBN die je letterlijk kunt lezen, anders lege string", "uitgever": "uitgeverij, anders lege string", "jaar": "jaar van DEZE druk als je het kunt lezen, anders lege string", "eersteUitgave": "jaar waarin het oorspronkelijke boek voor het eerst verscheen als je dat zeker weet, anders lege string", "druk": "bv. 1e druk of pocketeditie, anders lege string", "isbn": "ISBN als je het kunt lezen, anders lege string", "conditie": "staat in enkele woorden", "beschrijving": "eigen samenvatting in 2 tot 3 zinnen zonder de afloop te verklappen, niet overgetypt van de achterkant, of lege string als je het boek niet herkent", "waardeMin": geheel getal in euro of null, "waardeMax": geheel getal in euro of null, "zekerheid": {"titel": "zeker, waarschijnlijk of gok", "druk": "zeker, waarschijnlijk of gok", "conditie": "zeker, waarschijnlijk of gok", "waarde": "waarschijnlijk of gok"}, "toelichting": "1 tot 3 zinnen: waaraan je de editie herkent en waarom de marge zo ruim of smal is", "hulp": "welke extra foto of controle het meest zou helpen, anders lege string", "vraag": "een korte vraag aan de eigenaar als het antwoord de inschatting echt verbetert, anders lege string"}
+Regels: noem een druk alleen "zeker" als je die in het colofon echt kunt lezen. Verzin nooit een ISBN, jaar of druk. Je kunt geen verkoopprijzen opzoeken: geef een eerlijke marge voor tweedehands verkoop, ruimer naarmate je minder zeker bent, en null als je geen redelijke basis hebt.`;
 
 function fmtNum(id) { return 'f_' + id; }
 
@@ -984,7 +1103,7 @@ async function initSync() {
     if (!firebase.apps.length) {
       firebase.initializeApp(config);
     } else {
-      await firebase.app().delete().catch(() => {});
+      location.reload(); return; // nooit twee verbindingen naast elkaar
       firebase.initializeApp(config);
     }
     currentConfigKey = configKey;
@@ -1088,20 +1207,27 @@ function parseAiJson(text) {
   }
 }
 
-async function analyzeWithGemini(dataUrl, apiKey) {
-  const match = dataUrl.match(/^data:(.+);base64,(.*)$/);
-  if (!match) throw new Error('Ongeldige afbeelding');
-  const [, mimeType, base64] = match;
-  const contents = [{
-    role: 'user',
-    parts: [
-      { text: IDENTIFY_PROMPT },
-      { inline_data: { mime_type: mimeType, data: base64 } },
-    ],
-  }];
+async function analyzeWithGemini(fotos, apiKey) {
+  const lijst = Array.isArray(fotos) ? fotos : [fotos];
+  const parts = [{ text: IDENTIFY_PROMPT }];
+  lijst.forEach((src, i) => {
+    const bron = scherpeFoto.get(src) || src;
+    const match = bron.match(/^data:(.+);base64,(.*)$/s);
+    if (!match) throw new Error('Ongeldige afbeelding');
+    parts.push({ text: `Foto ${i + 1}: ${fotoRol.get(src) || 'geen omschrijving'}` }, { inline_data: { mime_type: match[1], data: match[2] } });
+  });
+  const contents = [{ role: 'user', parts }];
   const text = await callGeminiConversation(apiKey, contents);
-  const suggestion = parseAiJson(text);
+  const suggestion = netjes(parseAiJson(text));
   return { suggestion, conversation: [...contents, { role: 'model', parts: [{ text }] }] };
+}
+// Controleert het antwoord van de AI voordat het in het formulier komt.
+function netjes(s) {
+  const getal = (v) => { const n = v === null || v === '' || v === undefined ? NaN : Number(v); return Number.isFinite(n) && n >= 0 ? Math.round(n) : null; };
+  let a = getal(s.waardeMin), b = getal(s.waardeMax);
+  if (a !== null && b !== null && a > b) [a, b] = [b, a];
+  s.waardeMin = a; s.waardeMax = b;
+  return s;
 }
 
 async function askGeminiFollowUp(apiKey, conversation, userAnswer) {
@@ -1110,42 +1236,39 @@ async function askGeminiFollowUp(apiKey, conversation, userAnswer) {
     parts: [{ text: userAnswer + '\n\nGeef op basis hiervan opnieuw ALLEEN het JSON-object in exact hetzelfde format als eerder, met je bijgewerkte, definitieve inschatting. Vul "vraag" alleen opnieuw in als er nog een noodzakelijke onduidelijkheid overblijft, anders laat je dat veld leeg.' }],
   }];
   const text = await callGeminiConversation(apiKey, newContents);
-  const suggestion = parseAiJson(text);
+  const suggestion = netjes(parseAiJson(text));
   return { suggestion, conversation: [...newContents, { role: 'model', parts: [{ text }] }] };
 }
+
+const FOTO_VAKKEN = ['Voorkant', 'Colofon', 'Rug of schade'];
+const fotoRol = new Map();      // alleen zolang het formulier open is
+const scherpeFoto = new Map();  // scherpere versie, alleen voor de AI
+let volgendeRol = '';
+let aiUitslag = null;
 
 function renderPhotoArea() {
   const thumbs = currentPhotos.map((src, idx) => `
     <div class="photo-thumb">
-      <img src="${src}" alt="Foto ${idx + 1}">
-      ${idx === 0 ? '<span class="cover-tag">omslag</span>' : ''}
+      <img src="${escapeHtml(src)}" alt="Foto ${idx + 1}">
+      <span class="cover-tag">${escapeHtml(idx === 0 ? 'Omslag' : ({ 'Voorkant': 'Voorkant', 'Colofon': 'Colofon', 'Rug of schade': 'Detail' }[fotoRol.get(src)] || 'Foto ' + (idx + 1)))}</span>
       <button class="remove-btn" type="button" data-remove-photo="${idx}" aria-label="Verwijder foto">✕</button>
       <div class="photo-thumb-move">
-        ${idx > 0 ? `<button type="button" data-move-photo="${idx}" data-move-dir="-1" aria-label="Naar voren">◀</button>` : '<span></span>'}
-        ${idx < currentPhotos.length - 1 ? `<button type="button" data-move-photo="${idx}" data-move-dir="1" aria-label="Naar achteren">▶</button>` : '<span></span>'}
+        ${idx > 0 ? `<button type="button" data-move-photo="${idx}" data-move-dir="-1" aria-label="Naar voren">◀</button>` : ''}
+        ${idx < currentPhotos.length - 1 ? `<button type="button" data-move-photo="${idx}" data-move-dir="1" aria-label="Naar achteren">▶</button>` : ''}
       </div>
     </div>`).join('');
-  const addTile = currentPhotos.length < MAX_PHOTOS
-    ? `<button class="photo-thumb-add" id="photoAddBtn" type="button" aria-label="Foto toevoegen">+</button>`
-    : '';
-  photoArea.innerHTML = currentPhotos.length
-    ? `<div class="photo-thumb-grid">${thumbs}${addTile}</div>`
-    : `<button class="photo-drop" id="photoDropBtn" type="button">📷 Foto('s) toevoegen</button>`;
-
-  const addBtn = document.getElementById('photoAddBtn') || document.getElementById('photoDropBtn');
-  if (addBtn) addBtn.onclick = () => fileInput.click();
-
+  const gebruikt = currentPhotos.map((p) => fotoRol.get(p));
+  let vrij = FOTO_VAKKEN.filter((r) => !gebruikt.includes(r) && !(r === 'Voorkant' && currentPhotos.length));
+  if (!vrij.length) vrij = ['Nog een foto'];
+  vrij = vrij.slice(0, MAX_PHOTOS - currentPhotos.length);
+  photoArea.innerHTML = `<div class="vakken">${thumbs}${vrij.map((r) => `<button class="vak" type="button" data-rol="${r}">+ ${r}</button>`).join('')}</div>`;
+  photoArea.querySelectorAll('[data-rol]').forEach((btn) => { btn.onclick = () => { volgendeRol = btn.dataset.rol; fileInput.click(); }; });
   photoArea.querySelectorAll('[data-remove-photo]').forEach((btn) => {
-    btn.onclick = () => {
-      currentPhotos.splice(Number(btn.dataset.removePhoto), 1);
-      renderPhotoArea();
-    };
+    btn.onclick = () => { currentPhotos.splice(Number(btn.dataset.removePhoto), 1); renderPhotoArea(); };
   });
   photoArea.querySelectorAll('[data-move-photo]').forEach((btn) => {
     btn.onclick = () => {
-      const idx = Number(btn.dataset.movePhoto);
-      const dir = Number(btn.dataset.moveDir);
-      const target = idx + dir;
+      const idx = Number(btn.dataset.movePhoto), target = idx + Number(btn.dataset.moveDir);
       if (target < 0 || target >= currentPhotos.length) return;
       [currentPhotos[idx], currentPhotos[target]] = [currentPhotos[target], currentPhotos[idx]];
       renderPhotoArea();
@@ -1164,7 +1287,7 @@ function renderAiArea() {
   if (!currentPhotos.length) { aiArea.innerHTML = ''; return; }
   const hasKey = !!getApiKey();
   if (analyzing) {
-    aiArea.innerHTML = `<button class="btn-brass ai-btn" disabled><span class="spinner"></span> AI bekijkt de foto…</button>`;
+    aiArea.innerHTML = `<button class="btn-brass ai-btn" disabled><span class="spinner"></span> AI bekijkt ${currentPhotos.length === 1 ? 'de foto' : currentPhotos.length + ' foto\'s'}…</button>`;
     return;
   }
   if (aiQuotaExceeded) {
@@ -1172,9 +1295,9 @@ function renderAiArea() {
     return;
   }
   if (aiPendingQuestion) {
-    aiArea.innerHTML = `
-      <div class="error-box" style="background:rgba(184,135,59,0.12);border-color:rgba(184,135,59,0.35);color:var(--brass-dark);margin-bottom:8px;">
-        <strong>AI vraagt:</strong> ${aiPendingQuestion}
+    aiArea.innerHTML = uitslagHtml() + `
+      <div class="ai-uit" style="margin-bottom:8px;">
+        <strong>AI vraagt:</strong> ${escapeHtml(aiPendingQuestion)}
       </div>
       <div style="display:flex;gap:6px;margin-bottom:10px;">
         <input type="text" id="aiAnswerInput" placeholder="Typ hier je antwoord…" style="flex:1;border-radius:3px;padding:8px 10px;border:1px solid var(--line);background:var(--cream);font-size:13px;">
@@ -1189,33 +1312,33 @@ function renderAiArea() {
     document.getElementById('aiSkipQuestionBtn').onclick = () => { aiPendingQuestion = ''; aiConversation = null; renderAiArea(); };
     return;
   }
-  aiArea.innerHTML = `<button class="btn-brass ai-btn" id="analyzeBtn" type="button">✨ Laat AI dit herkennen</button>`;
-  document.getElementById('analyzeBtn').onclick = handleAnalyze;
+  aiArea.innerHTML = uitslagHtml() + `<button class="btn-brass ai-btn" id="analyzeBtn" type="button">${aiUitslag ? 'Opnieuw herkennen' : 'Laat herkennen'}</button>`;
   if (!hasKey) {
-    aiArea.innerHTML += `<p class="ai-hint">Nog geen API-key ingesteld — klik op ⚙ rechtsboven om er een toe te voegen.</p>`;
-  } else if (currentPhotos.length > 1) {
-    aiArea.innerHTML += `<p class="ai-hint">De AI bekijkt alleen de omslagfoto (de eerste).</p>`;
+    aiArea.innerHTML += `<p class="ai-hint">Nog geen API-key ingesteld — voeg er een toe bij Instellingen.</p>`;
+  } else if (currentPhotos.length === 1) {
+    aiArea.innerHTML += `<p class="ai-hint">Een foto van het colofon helpt om de druk te bepalen.</p>`;
   }
+  document.getElementById('analyzeBtn').onclick = handleAnalyze;
+}
+
+function uitslagHtml() {
+  if (!aiUitslag) return '';
+  const z = aiUitslag.zekerheid || {};
+  const rij = (l, k) => ['zeker', 'waarschijnlijk', 'gok'].includes(z[k]) ? `<div><span>${l}</span><span class="z ${z[k]}">${z[k][0].toUpperCase() + z[k].slice(1)}</span></div>` : '';
+  return `<div class="ai-uit"><b>Hoe zeker is de AI?</b>${rij('Titel', 'titel')}${rij('Druk', 'druk')}${rij('Staat', 'conditie')}${rij('Waarde', 'waarde')}${aiUitslag.gelezenTekst ? `<p><b>Gelezen:</b> ${escapeHtml(aiUitslag.gelezenTekst)}</p>` : ''}${aiUitslag.hulp ? `<p><b>Wat zou helpen:</b> ${escapeHtml(aiUitslag.hulp)}</p>` : ''}</div>`;
 }
 
 function applyAiSuggestion(s) {
-  document.getElementById('f_titel').value = s.titel || document.getElementById('f_titel').value;
-  document.getElementById('f_auteur').value = s.auteur || '';
-  document.getElementById('f_genre').value = s.genre || '';
-  document.getElementById('f_uitgever').value = s.uitgever || '';
-  document.getElementById('f_jaar').value = s.jaar || '';
-  document.getElementById('f_druk').value = s.druk || '';
-  document.getElementById('f_isbn').value = s.isbn || '';
-  document.getElementById('f_conditie').value = s.conditie || '';
-  if (s.beschrijving) document.getElementById('f_beschrijving').value = s.beschrijving;
-  document.getElementById('f_waardeMin').value = s.waardeMin ?? '';
-  document.getElementById('f_waardeMax').value = s.waardeMax ?? '';
-  document.getElementById('f_toelichting').value = s.toelichting || '';
+  aiUitslag = s;
+  // Wat de AI niet weet, laat het formulier staan zoals het was.
+  ['titel', 'auteur', 'genre', 'uitgever', 'jaar', 'eersteUitgave', 'druk', 'isbn', 'conditie', 'beschrijving', 'waardeMin', 'waardeMax', 'toelichting'].forEach((k) => {
+    if (s[k] !== null && s[k] !== undefined && s[k] !== '') document.getElementById('f_' + k).value = s[k];
+  });
 }
 
 async function handleAnalyze() {
   const apiKey = getApiKey();
-  if (!apiKey) { showError('Stel eerst een gratis Gemini API-key in via het ⚙-icoon rechtsboven.'); return; }
+  if (!apiKey) { showError('Stel eerst een gratis Gemini API-key in bij Instellingen.'); return; }
   if (aiQuotaExceeded) { renderAiArea(); return; }
   if (!currentPhotos.length) return;
   clearError();
@@ -1224,7 +1347,7 @@ async function handleAnalyze() {
   aiFollowUpRounds = 0;
   renderAiArea();
   try {
-    const { suggestion, conversation } = await analyzeWithGemini(currentPhotos[0], apiKey);
+    const { suggestion, conversation } = await analyzeWithGemini(currentPhotos, apiKey);
     applyAiSuggestion(suggestion);
     if (suggestion.vraag) {
       aiPendingQuestion = suggestion.vraag;
@@ -1287,6 +1410,10 @@ fileInput.addEventListener('change', async (e) => {
   try {
     for (const file of toProcess) {
       const dataUrl = await resizeImageWithLimit(file, PHOTO_MAX_CHARS);
+      if (currentPhotos.includes(dataUrl)) continue;
+      scherpeFoto.set(dataUrl, await resizeImage(file, 1600, 0.85));
+      if (volgendeRol && volgendeRol !== 'Nog een foto') fotoRol.set(dataUrl, volgendeRol);
+      volgendeRol = '';
       currentPhotos.push(dataUrl);
     }
     renderPhotoArea();
@@ -1304,6 +1431,9 @@ function openForm(item) {
   aiPendingQuestion = '';
   aiConversation = null;
   aiFollowUpRounds = 0;
+  aiUitslag = null; fotoRol.clear(); scherpeFoto.clear();
+  document.getElementById('f_groep').innerHTML = `<option value="">Automatisch${item ? ' (' + autoGroep(item) + ')' : ''}</option>` + GROEPEN.map((g) => `<option>${g}</option>`).join('');
+  document.getElementById('f_eersteUitgave').placeholder = item && eersteUitgave(item) ? eersteUitgave(item) + ' (automatisch)' : 'bv. 1986';
   modalTitle.textContent = item ? 'Boek bewerken' : 'Nieuw boek';
   fieldIds.forEach((id) => {
     const el = document.getElementById(fmtNum(id));
@@ -1328,56 +1458,44 @@ function detailField(label, value) {
   return `<div><p class="detail-field-label">${escapeHtml(label)}</p><p class="detail-field-value">${escapeHtml(String(value))}</p></div>`;
 }
 
-function openDetail(item) {
-  const detailBody = document.getElementById('detailBody');
-  document.getElementById('detailTitle').textContent = item.titel || 'Boek';
+let currentDetailItem = null;
+let detailReeks = [];
+function openDetail(item, reeks) {
+  currentDetailItem = item;
+  detailReeks = reeks && reeks.some((i) => i.id === item.id) ? reeks.slice() : [item];
+  const el = (id) => document.getElementById(id);
+  el('detailTitle').textContent = titelVan(item);
+  el('d-nr').textContent = item.inventarisnummer || '';
   const photos = getItemPhotos(item);
-  const photoHtml = photos.length
-    ? `<div class="detail-photo-grid">${photos.map((src, i) => `<img src="${src}" alt="Foto ${i + 1}">`).join('')}</div>`
-    : `<p class="detail-field-value">Geen foto</p>`;
-  let waardeText = '';
-  if (item.waardeMin || item.waardeMax) {
-    waardeText = `€ ${item.waardeMin ?? '?'}${item.waardeMax ? ' – € ' + item.waardeMax : ''}`;
-  }
-  const datumText = item.datumToegevoegd ? new Date(item.datumToegevoegd).toLocaleDateString('nl-NL') : '';
-
-  const beschrijvingHtml = item.beschrijving
-    ? `<div class="detail-description-box"><p class="detail-description-label">Boekbeschrijving</p><p class="detail-description-text">${escapeHtml(item.beschrijving)}</p></div>`
-    : '';
-
-  detailBody.innerHTML = `
-    <span class="detail-stamp">${item.inventarisnummer || ''}</span>
-    ${photoHtml}
-    ${beschrijvingHtml}
-    <div class="detail-grid">
-      ${detailField('Auteur', item.auteur)}
-      ${detailField('Genre', item.genre)}
-      ${detailField('Uitgever', item.uitgever)}
-      ${detailField('Jaar', item.jaar)}
-      ${detailField('Druk / editie', item.druk)}
-      ${detailField('ISBN', item.isbn)}
-      ${detailField('Staat', item.conditie)}
-      ${detailField('Geschatte waarde', waardeText)}
-      ${detailField('Aankoopprijs', item.aankoopprijs ? '€ ' + item.aankoopprijs : '')}
-      ${detailField('Locatie in huis', item.locatie)}
-      ${detailField('Leesstatus', item.leesstatus)}
-      ${detailField('Serie', item.serie)}
-      ${detailField('Deel in serie', item.serieDeel ? item.serieDeel + (item.serieTotaal ? ' van ' + item.serieTotaal : '') : '')}
-      <div class="full">${detailField('Notities', item.notities)}</div>
-      <div class="full">${detailField('AI-toelichting', item.toelichting)}</div>
-      <div class="full">${detailField('Toegevoegd op', datumText)}</div>
-    </div>
-  `;
-  document.getElementById('detailEditBtn').onclick = () => {
-    closeDetail();
-    openForm(item);
+  const kies = (n) => {
+    el('d-img').hidden = !photos.length;
+    if (photos.length) { el('d-img').src = foto(photos[n]).url; el('d-img').alt = titelVan(item); }
+    el('d-strip').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', i === n));
   };
-  detailOverlay.classList.add('open');
+  el('d-strip').innerHTML = photos.length > 1 ? photos.map((p, i) => `<button type="button" data-foto="${i}" aria-label="Foto ${i + 1}"><img src="${escapeHtml(foto(p).url)}" alt=""></button>`).join('') : '';
+  el('d-strip').onclick = (e) => { const b = e.target.closest('button'); if (b) kies(Number(b.dataset.foto)); };
+  kies(0);
+  el('vorige').hidden = el('volgende').hidden = detailReeks.length < 2;
+  const waarde = (item.waardeMin || item.waardeMax) ? `€ ${item.waardeMin ?? '?'}${item.waardeMax ? ' – € ' + item.waardeMax : ''}` : '';
+  const datum = item.datumToegevoegd ? new Date(item.datumToegevoegd).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const breed = (l, v) => v ? `<div class="full">${detailField(l, v)}</div>` : '';
+  const serie = item.serie ? item.serie + (item.serieDeel ? ', deel ' + item.serieDeel + (item.serieTotaal ? ' van ' + item.serieTotaal : '') : '') : '';
+  el('detailBody').innerHTML = (item.beschrijving ? `<div class="detail-description-box"><p class="detail-description-label">Waar gaat het over?</p><p class="detail-description-text">${escapeHtml(item.beschrijving)}</p></div>` : '') +
+    `<div class="detail-grid">${detailField('Auteur', item.auteur)}${detailField('Eerste uitgave', eersteUitgave(item))}${detailField('Leesstatus', item.leesstatus)}${detailField('Serie', serie)}${detailField('Genre', item.genre)}${detailField('Groep', groepVan(item))}${detailField('Uitgever', item.uitgever)}${detailField('Jaar van deze druk', item.jaar)}${detailField('Druk / editie', item.druk)}${detailField('ISBN', item.isbn)}${detailField('Staat', item.conditie)}${detailField('Geschatte waarde', waarde)}${detailField('Aankoopprijs', item.aankoopprijs ? '€ ' + item.aankoopprijs : '')}${detailField('Locatie in huis', item.locatie)}${detailField('Toegevoegd op', datum)}${breed('Notities', item.notities)}${breed('AI-toelichting', item.toelichting)}</div>`;
+  el('detailEditBtn').onclick = () => { closeDetail(); openForm(item); };
+  el('detailDelBtn').onclick = async () => {
+    if (!confirm('Dit boek definitief verwijderen?')) return;
+    try { await deleteItem(item.id); items = items.filter((i) => i.id !== item.id); closeDetail(); render(); } catch (err) { closeDetail(); showGlobalError('Verwijderen is niet gelukt.'); }
+  };
+  if (!detailOverlay.open) detailOverlay.showModal();
+  detailOverlay.scrollTop = 0;
 }
-
-function closeDetail() {
-  detailOverlay.classList.remove('open');
+function stapDetail(d) {
+  if (detailReeks.length < 2) return;
+  const i = detailReeks.findIndex((x) => x.id === currentDetailItem.id);
+  openDetail(detailReeks[(i + d + detailReeks.length) % detailReeks.length], detailReeks);
 }
+function closeDetail() { if (detailOverlay.open) detailOverlay.close(); }
 
 async function loadItems() {
   if (syncMode) return; // items komen binnen via de onSnapshot-listener
@@ -1433,27 +1551,9 @@ async function importLocalItems() {
   }
 }
 
-let categoryFilter = '';
 let statusFilter = '';
 let serieFilter = '';
-
-function renderCategorySelect() {
-  const counts = {};
-  items.forEach((it) => {
-    const cat = (it.genre || '').trim();
-    if (!cat) return;
-    counts[cat] = (counts[cat] || 0) + 1;
-  });
-  const cats = Object.keys(counts).sort((a, b) => a.localeCompare(b));
-  const sel = document.getElementById('categorySelect');
-  if (!cats.length) { sel.style.display = 'none'; sel.innerHTML = ''; categoryFilter = ''; return; }
-  sel.style.display = '';
-  if (!cats.includes(categoryFilter)) categoryFilter = '';
-  sel.innerHTML = `<option value="">Alle categorieën (${items.length})</option>` +
-    cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)} (${counts[c]})</option>`).join('');
-  sel.value = categoryFilter;
-}
-
+const extraFilter = (it) => (!statusFilter || (statusFilter === '-' ? !it.leesstatus : it.leesstatus === statusFilter)) && (!serieFilter || (it.serie || '').trim() === serieFilter);
 function renderSerieSelect() {
   const counts = {};
   items.forEach((it) => {
@@ -1490,124 +1590,98 @@ function renderSerieProgress() {
   }
 }
 
+let groepFilter = '';
+let huidigeTab = 'kast';
+let zichtbaar = [];
+
+function kaart(it) {
+  const photos = getItemPhotos(it);
+  const f = photos.length ? foto(photos[0]) : null;
+  return `<button class="k" type="button" data-view="${escapeHtml(it.id)}">${f ? `<img loading="lazy" src="${escapeHtml(f.url)}" width="${f.w}" height="${f.h}" alt="">` : '<span class="geen">geen foto</span>'}${photos.length > 1 ? `<em>${photos.length} foto's</em>` : ''}<span><b>${escapeHtml(titelVan(it))}</b>${onderVan(it)}</span></button>`;
+}
+function kolommen() { return innerWidth < 620 ? 2 : innerWidth < 960 ? 3 : 4; }
+
 function sortItems(list) {
   const mode = document.getElementById('sortSelect').value;
   const copy = list.slice();
-  if (mode === 'titel') {
-    copy.sort((a, b) => (a.titel || '').localeCompare(b.titel || ''));
-  } else if (mode === 'waarde') {
-    copy.sort((a, b) => {
-      const va = (b.waardeMax ?? b.waardeMin ?? 0);
-      const vb = (a.waardeMax ?? a.waardeMin ?? 0);
-      return va - vb;
-    });
-  } else {
-    copy.sort((a, b) => (b.volgnummer || 0) - (a.volgnummer || 0));
-  }
+  if (mode === 'naam') copy.sort((a, b) => titelVan(a).localeCompare(titelVan(b), 'nl'));
+  else if (mode === 'waarde') copy.sort((a, b) => (b.waardeMax ?? b.waardeMin ?? 0) - (a.waardeMax ?? a.waardeMin ?? 0));
+  else if (mode === 'oud') copy.sort((a, b) => (eersteUitgave(a) || 9999) - (eersteUitgave(b) || 9999));
+  else copy.sort((a, b) => (b.volgnummer || 0) - (a.volgnummer || 0));
   return copy;
 }
 
-function render() {
-  renderCategorySelect();
-  renderSerieSelect();
-  renderSerieProgress();
-  checkBackupReminder();
+function renderGroepen() {
+  const t = {};
+  items.forEach((it) => { const g = groepVan(it); t[g] = (t[g] || 0) + 1; });
+  if (groepFilter && !t[groepFilter]) groepFilter = '';
+  const lijst = Object.entries(t).sort((a, b) => (a[0] === 'Overig') - (b[0] === 'Overig') || b[1] - a[1]);
+  document.getElementById('groepen').innerHTML = items.length ? [['', items.length], ...lijst].map(([g, n]) =>
+    `<button type="button" data-g="${escapeHtml(g)}" aria-pressed="${g === groepFilter}">${escapeHtml(g || 'Alles')} <i>${n}</i></button>`).join('') : '';
+}
+
+function renderKast() {
   const q = searchInput.value.trim().toLowerCase();
-  let filtered = items.filter((it) => {
-    if (categoryFilter && (it.genre || '').trim() !== categoryFilter) return false;
-    if (statusFilter && (it.leesstatus || '') !== statusFilter) return false;
-    if (serieFilter && (it.serie || '').trim() !== serieFilter) return false;
-    if (!q) return true;
-    return [it.titel, it.auteur, it.genre, it.uitgever, it.jaar, it.isbn, it.locatie, it.serie]
-      .filter(Boolean).some((v) => v.toLowerCase().includes(q));
-  });
-  filtered = sortItems(filtered);
+  zichtbaar = sortItems(items.filter((it) => (!groepFilter || groepVan(it) === groepFilter) &&
+    extraFilter(it) && (!q || zoekTekst(it).includes(q))));
+  emptyState.style.display = zichtbaar.length ? 'none' : 'block';
+  emptyTitle.textContent = items.length ? 'Niets gevonden.' : 'De boekenkast is nog leeg.';
+  emptyHint.textContent = items.length ? 'Probeer een andere zoekterm.' : 'Voeg je eerste boek toe met een foto.';
+  grid.innerHTML = zichtbaar.map(kaart).join('');
+}
 
-  document.getElementById('exportBtn').disabled = items.length === 0;
-  document.getElementById('exportPdfBtn').disabled = items.length === 0;
-  document.getElementById('exportInsuranceBtn').disabled = items.length === 0;
+let toonGemist = false;
+function renderTijd() {
+  const t = {};
+  items.forEach((it) => (t[decenniumVan(it) || 'z'] ??= []).push({ jaar: eersteUitgave(it), html: kaart(it), eigen: true }));
+  const heb = new Set(items.map((it) => KING_OP_TITEL.get(kaal(it.titel))));
+  if (toonGemist) KING.filter((k) => !heb.has(k)).forEach((k) => (t[Math.floor(k[0] / 10) * 10] ??= []).push({ jaar: k[0], html: `<div class="mis"><b>${escapeHtml(k[1])}</b>${k[0]}, nog niet in de kast</div>` }));
+  document.getElementById('v-tijd').innerHTML = `<div class="extra"><button type="button" id="gemistBtn" aria-pressed="${toonGemist}">${toonGemist ? 'Alleen mijn boeken' : 'Toon ook wat ik mis'}</button><span>Op jaar van eerste uitgave</span></div>` +
+    Object.keys(t).sort().map((d) => { const n = t[d].filter((x) => x.eigen).length; return `<div class="dec"><h2>${d === 'z' ? 'Jaar onbekend' : d < 2000 ? 'Jaren ' + (d % 100) : 'Vanaf ' + d}<small>${n} ${n === 1 ? 'boek' : 'boeken'}</small></h2><div class="rij">${t[d].sort((a, b) => a.jaar - b.jaar).map((x) => x.html).join('')}</div></div>`; }).join('');
+  document.getElementById('gemistBtn').onclick = () => { toonGemist = !toonGemist; renderTijd(); };
+}
 
-  if (filtered.length === 0) {
-    grid.innerHTML = '';
-    emptyState.style.display = 'block';
-    if (items.length === 0) {
-      emptyTitle.textContent = 'De boekenkast is nog leeg.';
-      emptyHint.textContent = 'Voeg je eerste boek toe met een foto.';
-    } else {
-      emptyTitle.textContent = 'Niets gevonden.';
-      emptyHint.textContent = 'Probeer een andere zoekterm.';
-    }
-    return;
-  }
-  emptyState.style.display = 'none';
+function renderDag() {
+  const el = document.getElementById('dag');
+  const metFoto = items.filter((i) => getItemPhotos(i).length).sort((a, b) => (a.volgnummer || 0) - (b.volgnummer || 0));
+  el.hidden = !metFoto.length;
+  if (!metFoto.length) return;
+  const nu = new Date();
+  const it = metFoto[(Date.UTC(nu.getFullYear(), nu.getMonth(), nu.getDate()) / 864e5 * 37) % metFoto.length];
+  el.innerHTML = `<img src="${escapeHtml(foto(getItemPhotos(it)[0]).url)}" alt=""><span>Boek van vandaag<b>${escapeHtml(titelVan(it))}</b></span>`;
+  el.onclick = () => openDetail(it, items);
+}
 
-  grid.innerHTML = filtered.map((it) => {
-    const photos = getItemPhotos(it);
-    const photoHtml = photos.length
-      ? `<img src="${photos[0]}" alt="${escapeHtml(it.titel)}">`
-      : `<div class="photo-placeholder">geen foto</div>`;
-    const countBadge = photos.length > 1 ? `<span class="photo-count-badge">📷 ${photos.length}</span>` : '';
-    const locHtml = it.locatie ? `<p class="loc">${escapeHtml(it.locatie)}</p>` : '';
-    const catHtml = it.genre ? `<span class="tag">${escapeHtml(it.genre)}</span>` : '';
-    const auteurHtml = it.auteur ? `<p class="loc" style="color:var(--forest-mid);">${escapeHtml(it.auteur)}</p>` : '';
-    const statusClass = it.leesstatus ? it.leesstatus.toLowerCase().replace(/\s+/g, '-') : '';
-    const statusHtml = it.leesstatus ? `<span class="status-badge ${statusClass}">${escapeHtml(it.leesstatus)}</span>` : '';
-    const serieHtml = it.serie ? `<span class="tag">${escapeHtml(it.serie)}${it.serieDeel ? ' · deel ' + escapeHtml(it.serieDeel) : ''}${it.serieTotaal ? '/' + escapeHtml(it.serieTotaal) : ''}</span>` : '';
-    return `
-      <div class="card" data-view="${it.id}">
-        <div class="photo-wrap">
-          ${photoHtml}
-          <span class="stamp mono">${it.inventarisnummer}</span>
-          ${countBadge}
-        </div>
-        <div class="card-body">
-          <h3 class="serif">${escapeHtml(it.titel)}</h3>
-          ${auteurHtml}
-          ${catHtml}
-          ${serieHtml}
-          ${locHtml}
-          ${statusHtml}
-          <div class="card-actions">
-            <button class="btn-outline" data-edit="${it.id}">Bewerken</button>
-            <button class="btn-outline danger" data-delete="${it.id}">Verwijder</button>
-          </div>
-        </div>
-      </div>`;
-  }).join('');
-
-  grid.querySelectorAll('[data-view]').forEach((card) => {
-    card.style.cursor = 'pointer';
-    card.onclick = (e) => {
-      if (e.target.closest('[data-edit]') || e.target.closest('[data-delete]')) return;
-      const item = items.find((i) => i.id === card.dataset.view);
-      if (item) openDetail(item);
-    };
-  });
-
-  grid.querySelectorAll('[data-edit]').forEach((btn) => {
-    btn.onclick = () => {
-      const item = items.find((i) => i.id === btn.dataset.edit);
-      if (item) openForm(item);
-    };
-  });
-  grid.querySelectorAll('[data-delete]').forEach((btn) => {
-    btn.onclick = async () => {
-      if (!confirm('Dit boek definitief verwijderen?')) return;
-      try {
-        await deleteItem(btn.dataset.delete);
-        items = items.filter((i) => i.id !== btn.dataset.delete);
-        render();
-      } catch (err) {
-        showGlobalError('Verwijderen is niet gelukt.');
-      }
-    };
-  });
+// Opdracht vanuit de verzamelapp: #nieuw opent het invulscherm, #zoek=... zoekt een item op.
+let opdracht = '';
+function leesOpdracht() {
+  if (location.hash !== '#nieuw' && !location.hash.startsWith('#zoek=')) return;
+  opdracht = location.hash;
+  history.replaceState(null, '', location.pathname);
+}
+leesOpdracht();
+addEventListener('hashchange', () => { leesOpdracht(); doeOpdracht(); });
+function doeOpdracht() {
+  if (!opdracht || !syncMode || !items.length) return; // eerst de verzameling laden, dan klopt ook de nummering
+  const o = opdracht; opdracht = '';
+  if (o === '#nieuw') { openForm(null); return; }
+  searchInput.value = decodeURIComponent(o.slice(6));
+  renderKast();
+  if (zichtbaar.length === 1) openDetail(zichtbaar[0], zichtbaar);
+}
+function render() {
+  ruimFotosOp();
+  if (typeof openPendingLink === 'function') openPendingLink();
+  setTimeout(doeOpdracht, 0);
+  checkBackupReminder();
+  document.getElementById('telling').textContent = items.length ? `${items.length} ${items.length === 1 ? 'boek' : 'boeken'}` : '';
+  ['exportBtn', 'exportPdfBtn', 'exportInsuranceBtn'].forEach((id) => { document.getElementById(id).disabled = !items.length; });
+  renderDag(); renderGroepen(); renderSerieSelect(); renderSerieProgress(); renderKast();
+  if (huidigeTab === 'tijd') renderTijd();
 }
 
 function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str || '';
-  return div.innerHTML;
+  return String(str ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 }
 
 async function handleSave() {
@@ -1621,6 +1695,7 @@ async function handleSave() {
   const volgnummer = existing ? existing.volgnummer : (Math.max(0, ...items.map((i) => i.volgnummer || 0)) + 1);
 
   const item = {
+    ...(existing || {}),
     id,
     volgnummer,
     inventarisnummer: existing ? existing.inventarisnummer : formatInventoryNumber(volgnummer),
@@ -1630,6 +1705,8 @@ async function handleSave() {
     genre: document.getElementById('f_genre').value.trim(),
     uitgever: document.getElementById('f_uitgever').value.trim(),
     jaar: document.getElementById('f_jaar').value.trim(),
+    eersteUitgave: document.getElementById('f_eersteUitgave').value.trim(),
+    groep: document.getElementById('f_groep').value,
     druk: document.getElementById('f_druk').value.trim(),
     isbn: document.getElementById('f_isbn').value.trim(),
     conditie: document.getElementById('f_conditie').value.trim(),
@@ -1685,6 +1762,7 @@ async function handleExport() {
       { header: 'Genre', key: 'genre', width: 16 },
       { header: 'Uitgever', key: 'uitgever', width: 18 },
       { header: 'Jaar', key: 'jaar', width: 10 },
+      { header: 'Eerste uitgave', key: 'eersteUitgave', width: 14 },
       { header: 'Druk / editie', key: 'druk', width: 16 },
       { header: 'ISBN', key: 'isbn', width: 16 },
       { header: 'Staat', key: 'conditie', width: 16 },
@@ -1713,6 +1791,7 @@ async function handleExport() {
         genre: it.genre,
         uitgever: it.uitgever,
         jaar: it.jaar,
+        eersteUitgave: eersteUitgave(it) || '',
         druk: it.druk,
         isbn: it.isbn,
         conditie: it.conditie,
@@ -1839,7 +1918,8 @@ async function handleExportPdf() {
       const fields = [
         ['Genre', it.genre],
         ['Uitgever', it.uitgever],
-        ['Jaar', it.jaar],
+        ['Eerste uitgave', eersteUitgave(it)],
+        ['Jaar van deze druk', it.jaar],
         ['Druk / editie', it.druk],
         ['ISBN', it.isbn],
         ['Staat', it.conditie],
@@ -2057,20 +2137,28 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('.dropdown-wrap')) closeAllMenus();
 });
 
-searchInput.addEventListener('input', render);
-document.getElementById('sortSelect').addEventListener('change', render);
-document.getElementById('categorySelect').addEventListener('change', () => {
-  categoryFilter = document.getElementById('categorySelect').value;
-  render();
-});
-document.getElementById('statusSelect').addEventListener('change', () => {
-  statusFilter = document.getElementById('statusSelect').value;
-  render();
-});
-document.getElementById('serieSelect').addEventListener('change', () => {
-  serieFilter = document.getElementById('serieSelect').value;
-  render();
-});
+document.getElementById('groepen').onclick = (e) => { const b = e.target.closest('button'); if (b) { groepFilter = b.dataset.g; document.querySelectorAll('#groepen button').forEach((x) => x.setAttribute('aria-pressed', x === b)); renderKast(); } };
+searchInput.addEventListener('input', renderKast);
+document.getElementById('sortSelect').addEventListener('change', renderKast);
+grid.onclick = (e) => { const b = e.target.closest('[data-view]'); const it = b && items.find((i) => i.id === b.dataset.view); if (it) openDetail(it, zichtbaar); };
+document.getElementById('v-tijd').onclick = (e) => { const b = e.target.closest('[data-view]'); const it = b && items.find((i) => i.id === b.dataset.view); if (it) openDetail(it, items.filter((i) => decenniumVan(i) === decenniumVan(it)).sort((a, b) => eersteUitgave(a) - eersteUitgave(b))); };
+document.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => {
+  huidigeTab = b.dataset.tab;
+  document.querySelectorAll('[data-tab]').forEach((x) => x === b ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
+  document.getElementById('v-kast').hidden = huidigeTab !== 'kast'; document.getElementById('v-tijd').hidden = huidigeTab !== 'tijd';
+  if (huidigeTab === 'tijd') renderTijd();
+  const kop = document.querySelector('.kop').offsetHeight; if (scrollY > kop) scrollTo(0, kop);
+}; });
+let vorigeKolommen = kolommen();
+addEventListener('resize', () => { if (kolommen() !== vorigeKolommen) { vorigeKolommen = kolommen(); renderKast(); } });
+document.getElementById('vorige').onclick = () => stapDetail(-1);
+document.getElementById('volgende').onclick = () => stapDetail(1);
+detailOverlay.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') stapDetail(-1); if (e.key === 'ArrowRight') stapDetail(1); });
+let veegX = 0, veegY = 0;
+document.getElementById('d-foto').addEventListener('touchstart', (e) => { veegX = e.touches[0].clientX; veegY = e.touches[0].clientY; }, { passive: true });
+document.getElementById('d-foto').addEventListener('touchend', (e) => { const t = e.changedTouches[0], dx = t.clientX - veegX; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(t.clientY - veegY)) stapDetail(dx < 0 ? 1 : -1); });
+document.getElementById('statusSelect').addEventListener('change', (e) => { statusFilter = e.target.value; renderKast(); });
+document.getElementById('serieSelect').addEventListener('change', (e) => { serieFilter = e.target.value; renderSerieProgress(); renderKast(); });
 overlay.addEventListener('click', (e) => { if (e.target === overlay) closeForm(); });
 
 document.getElementById('closeDetail').onclick = closeDetail;
@@ -2129,7 +2217,7 @@ function renderBatchList() {
           <input type="number" placeholder="Waarde vanaf (€)" value="${b.waardeMin}" data-batch-field="waardeMin" data-batch-idx="${idx}">
           <input type="number" placeholder="Waarde tot (€)" value="${b.waardeMax}" data-batch-field="waardeMax" data-batch-idx="${idx}">
         </div>
-        ${b.error ? `<p class="batch-card-err">${b.error}</p>` : ''}
+        ${b.error ? `<p class="batch-card-err">${escapeHtml(b.error)}</p>` : ''}
       </div>
       <button class="batch-card-remove" type="button" data-batch-remove="${idx}" aria-label="Verwijder">✕</button>
     </div>
@@ -2173,7 +2261,7 @@ batchFileInput.addEventListener('change', async (e) => {
 
 async function analyzeAllBatch() {
   const apiKey = getApiKey();
-  if (!apiKey) { showBatchError('Stel eerst een gratis Gemini API-key in via het ⚙-icoon rechtsboven.'); return; }
+  if (!apiKey) { showBatchError('Stel eerst een gratis Gemini API-key in bij Instellingen.'); return; }
   if (aiQuotaExceeded) { showBatchError('Dagelijkse AI-limiet bereikt — morgen weer beschikbaar. Vul de items voor nu handmatig aan.'); return; }
   clearBatchError();
   const analyzeBtn = document.getElementById('batchAnalyzeAllBtn');
@@ -2190,6 +2278,7 @@ async function analyzeAllBatch() {
       b.titel = s.titel || '';
       b.genre = s.genre || '';
       b.uitgever = s.uitgever || '';
+      b.extra = {}; ['auteur', 'jaar', 'eersteUitgave', 'druk', 'isbn', 'conditie', 'beschrijving', 'toelichting'].forEach((k) => { if (s[k]) b.extra[k] = s[k]; });
       b.waardeMin = s.waardeMin ?? '';
       b.waardeMax = s.waardeMax ?? '';
     } catch (err) {
@@ -2239,6 +2328,7 @@ async function saveBatchAll() {
         locatie: '',
         notities: '',
         toelichting: '',
+        ...(b.extra || {}),
         datumToegevoegd: new Date().toISOString(),
       };
       await saveItem(item);
@@ -2330,7 +2420,8 @@ document.getElementById('restoreSettingsBtn').onclick = () => {
     document.getElementById('restoreSettingsInput').value = '';
     statusEl.style.color = 'var(--forest-mid)';
     statusEl.textContent = 'Hersteld! Synchronisatie wordt opnieuw opgestart…';
-    initSync();
+    closeSettings();
+    if (firebase.apps.length) location.reload(); else initSync();
   } catch (err) {
     statusEl.style.color = 'var(--rust)';
     statusEl.textContent = 'Dit lijkt geen geldig back-up-blokje. Controleer of je alles hebt geplakt.';
@@ -2369,7 +2460,11 @@ document.getElementById('saveSettings').onclick = () => {
   }
   try {
     const parsed = parseFirebaseConfig(rawConfig);
+    const zelfde = JSON.stringify(parsed) === localStorage.getItem(FIREBASE_CONFIG_STORAGE);
     localStorage.setItem(FIREBASE_CONFIG_STORAGE, JSON.stringify(parsed));
+    closeSettings();
+    if (zelfde && syncMode) { renderAiArea(); return; } // verbinding loopt al
+    if (zelfde && document.querySelector('.lgEmail')) return; // wacht nog op inloggen
     syncStatus.style.color = 'var(--forest-mid)';
     syncStatus.textContent = 'Instellingen bewaard, synchronisatie wordt gestart…';
     renderAiArea();
